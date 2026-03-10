@@ -1,0 +1,41 @@
+﻿.modal-addinstruction {
+    margin-top: 10rem;
+    margin-left: 30rem;
+    overflow: hidden;
+    padding: 0;
+    border-radius: 1rem;
+    padding: 10rem;
+}
+
+.row.btn {
+    position: relative;
+    top: 60px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.message {
+    position: relative;
+    bottom: 90px;
+}
+
+.image-container {
+    position: relative;
+    height: 90px;
+    width: 90px;
+    border-radius: 50%;
+    background: #4070f4;
+    padding: 3px;
+}
+
+.patient-image {
+    height: 30%;
+    width: 30%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #fff;
+}

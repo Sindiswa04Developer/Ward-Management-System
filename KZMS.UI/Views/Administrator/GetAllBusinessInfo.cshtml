@@ -1,0 +1,59 @@
+﻿@model IEnumerable<KZMS.Adminstrator.Model.BusinessInfo>
+
+@{
+    Layout = "_AdminDashboard";
+}
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" asp-append-version="true">
+<link href="~/css/alertsstyles.css" rel="stylesheet" asp-append-version="true"/>
+<div class="alert-container" id="alertContainer" style="display: @(TempData["msg"] != null ? "flex" : "none");">
+    @if (TempData["msg"] != null)
+    {
+        var msgType = TempData["msgType"];
+        <div class="alert alert-@msgType" role="alert">
+            @TempData["msg"]
+            <button class="close-btn" onclick="closeAlert();">&times;</button>
+        </div>
+    }
+</div>
+<h1 class="text-center text-black">Business Info Details</h1>
+
+
+<div class="my-2">
+
+    <div class="d-flex justify-content-end">
+        <a class="btn btn-primary mb-3" asp-controller="Administrator" asp-action="AddBusinessInfo">
+            <i class="bi bi-plus"></i> Add Medical Business Info
+        </a>
+    </div>
+
+    <table class="table-dark text-white">
+        <thead>
+            <tr>
+                <th>Business Name</th>
+                <th>About</th>
+                <th>Services</th>
+                <th>Employees</th>
+                <th>Action</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var BusinessInfo in Model)
+            {
+                <tr class="table-dark text-black">
+                    <td>@BusinessInfo.BusinessName</td>
+                    <td>@BusinessInfo.About</td>
+                    <td>@BusinessInfo.Service</td>
+                    <td>@BusinessInfo.Employees</td>
+                    <td>
+                        <a asp-action="UpdateBusinessInfo" asp-route-id="@BusinessInfo.BusinessID" class="btn btn-success">Edit</a>
+
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>
+<script src="~/js/alertsfunction.js" asp-append-version="true"></script>
+

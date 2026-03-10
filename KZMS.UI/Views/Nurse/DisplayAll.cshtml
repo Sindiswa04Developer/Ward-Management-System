@@ -1,0 +1,74 @@
+﻿@model IEnumerable<KZMS.Nurse.Models.AddInstructions>
+@{
+	Layout = "_NurseLayout";
+}
+
+<a href="@Url.Action("instructionsPDF", "Nurse")" class="btn btn-primary">Download PDF</a>
+
+
+<div class="container">
+	<div class="row pt=4 pb-3">
+		<div class="col-6">
+			<h2 class="text-primary">
+				Instructions
+			</h2>
+		</div>
+		<div class="col-6 text-end">
+			<a asp-controller="Nurse" asp-action="Instructions" class="btn btn-primary">
+				<i class="bi bi-plus-circle"></i>Add new instructions
+			</a>
+		</div>
+
+		<table class="table table=bordered table-striped">
+			<thead>
+				<tr>
+					<th>
+						Patient Name
+					</th>
+
+					<th>
+						Nurse Name
+					</th>
+					<th>
+						Date
+					</th>
+
+					<th>
+						Description
+					</th>
+
+				</tr>
+			</thead>
+
+			<tbody>
+				@* @foreach (var obj in Model)
+				{
+					<tr>
+						<td>@obj.date</td>
+						<td>@obj.description</td>
+
+
+						<td> *@
+				@foreach (var NurseInstructions in Model)
+				{
+					<tr>
+						<td style="display:none;">@NurseInstructions.NurseInstructionID</td>
+						<td>@NurseInstructions.PatientName</td>
+						<td>@NurseInstructions.Nurse</td>
+						<td>@NurseInstructions.date</td>
+						<td>@NurseInstructions.description</td>
+
+						<td>
+
+
+							@* <div class="w=75 btn-group" role="group">
+								<a asp-controller="Nurse" asp-action="ViewInstructions" asp-route-id="@NurseInstructions.NurseInstructionID" class="btn btn-primary ax-2">
+									<i class="bi bi-pencil-square"></i>View
+								</a>
+							</div> *@
+						</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>

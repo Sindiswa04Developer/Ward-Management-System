@@ -1,0 +1,34 @@
+﻿@model KZMS.Adminstrator.Model.Consumables
+
+
+@{
+    Layout = "_AdminDashboard";
+}
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" asp-append-version="true">
+<link href="~/css/forms styling.css" rel="stylesheet" asp-append-version="true" />
+
+<a href="/Administrator/GetAllConsumables" class="my-2 btn btn-primary">Display All Consumables</a>
+
+
+
+<div class="EditConsumable">
+
+    <form asp-action="EditConsumable" method="post" enctype="multipart/form-data">
+
+        <input asp-for="ConsumablesID" type="hidden" />
+
+
+        <div class="mb-3">
+            <label asp-for="CurrentStock" class="form-label">Current Stock</label>
+            <input asp-for="CurrentStock" type="number" class="form-control">
+
+            <span class="text-danger" asp-validation-for="CurrentStock"></span>
+        </div>
+
+
+        <div class="mb-3">
+            <button type="submit" class="btn btn-primary">Update Consumable</button>
+        </div>
+
+    </form>
+</div>

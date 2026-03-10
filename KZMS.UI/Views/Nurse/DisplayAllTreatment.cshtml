@@ -1,0 +1,46 @@
+﻿@model List<KZMS.Nurse.Models.Treatment>
+@{
+    Layout = "_NurseLayout";
+}
+
+<div class="container">
+	<div class="row pt=4 pb-3">
+		<div class="col-6">
+			<h2 class="text-primary">
+				All Treatments
+			</h2>
+		</div>
+		<div class="col-6 text-end">
+			<a asp-controller="Nurse" asp-action="TreatPatient" class="btn btn-primary">
+				<i class="bi bi-plus-circle"></i>Add new treatment
+			</a>
+		</div>
+
+		<table class="table table=bordered table-striped">
+			<thead>
+				<tr>
+					<th>
+						Date
+					</th>
+
+					<th>
+						Patient Name
+					</th>
+
+				</tr>
+			</thead>
+
+			<tbody>
+				@foreach (var obj in Model)
+				{
+					<tr>
+						<td>@obj.Date</td>
+						<td>@obj.Patient</td>
+
+					</tr>
+
+				}
+			</tbody>
+		</table>
+	</div>
+	</div>

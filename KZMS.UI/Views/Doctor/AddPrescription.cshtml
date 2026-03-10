@@ -1,0 +1,138 @@
+﻿@model KZMS.Doctor.Model.Prescription
+
+@{
+    Layout = "_DoctorLayout";
+}
+
+<div class="AddPrescription">
+
+    <form id="addPrescriptionForm" asp-action="AddPrescription" method="post">
+
+        <div class="mb-3">
+            <label asp-for="PatientID" class="form-label">Patient Name</label>
+            <select asp-for="PatientID" asp-items="@ViewBag.PatientList" class="form-control">
+                <option>Select</option>
+            </select>
+
+            <span class="text-danger" asp-validation-for="PatientID"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ScriptManagerID" class="form-label">Script Manager</label>
+            <select asp-for="ScriptManagerID" asp-items="@ViewBag.ScriptManagerList" class="form-control">
+                <option>Select</option>
+            </select>
+
+            <span class="text-danger" asp-validation-for="ScriptManagerID"></span>
+        </div>
+
+
+
+        <div class="mb-3">
+            <label asp-for="MedicationID" class="form-label">Medication</label>
+            <select asp-for="MedicationID" asp-items="@ViewBag.MedicationList" class="form-control">
+                <option>Select</option>
+            </select>
+
+            <span class="text-danger" asp-validation-for="MedicationID"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">Description</label>
+            <textarea class="form-control" asp-for="Description" rows="3"></textarea>
+            <span class="text-danger" asp-validation-for="Description"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="DoctorID" class="form-label">Doctor</label>
+            <select asp-for="DoctorID" asp-items="@ViewBag.DoctorList" class="form-control">
+                <option>Select</option>
+            </select>
+
+            <span class="text-danger" asp-validation-for="DoctorID"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Date" class="form-label">Date</label>
+            <input asp-for="Date" type="date" class="form-control" />
+
+            <span class="text-danger" asp-validation-for="Date"></span>
+        </div>
+
+        <div class="mb-3">
+            <button type="submit" class="btn btn-primary prescription">Send</button>
+        </div>
+
+        <a href="/Doctor/GetPrescription" class="btn btn-primary">Display All</a>
+
+    </form>
+</div>
+
+<!-- Modal for Confirmation -->
+<dialog class="modal-addinstruction w-50 h-40 border-0 w3-animate-top border-radius:1rem" style="position:relative;box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;left:6rem">
+    <div class="modal-content p-0">
+        <h3 class="message" style='position:relative;bottom:4rem;left:6rem'>
+            Are you sure you want to send now?<br />
+            <span class="material-symbols-outlined" style='font-size:52px;color:red;position:relative;left:11rem;top:2rem;animation:ease-in-out 2s infinite'>
+                question_mark
+            </span>
+        </h3>
+
+        <div class="row d-flex">
+            <div class="col-6">
+                <button id="confirmSubmit" type="button" class="btn btn-primary w-75" style="position:relative;right:1rem">Submit</button>
+            </div>
+
+            <div class="col-6">
+                <button type="button" class="btn btn-secondary close w-75" style="position:relative;left:2rem">Close</button>
+            </div>
+        </div>
+    </div>
+</dialog>
+
+
+<script>
+
+    const modalInstruction = document.querySelector('.modal-addinstruction');
+    const close = document.querySelector('.close');
+    const sendBtn = document.querySelector('.prescription');
+    const confirmSubmitBtn = document.querySelector('#confirmSubmit');
+    const form = document.querySelector('#addPrescriptionForm');
+
+
+    sendBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        modalInstruction.showModal();
+    });
+
+
+    close.addEventListener('click', () => {
+        modalInstruction.close();
+    });
+
+   
+    confirmSubmitBtn.addEventListener('click', () => {
+        form.submit();
+        modalInstruction.close();
+    });
+
+   
+    close.addEventListener('click', () => {
+        modalInstruction.classList.add('fadeOut');
+        setTimeout(() => {
+            modalInstruction.close();
+            modalInstruction.classList.remove('fadeOut');
+
+        }, 300);
+    });
+
+</script>
+
+
+
+
+
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="~/js/script.js"></script>

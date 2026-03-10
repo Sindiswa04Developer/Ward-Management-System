@@ -1,0 +1,62 @@
+﻿@model IEnumerable<KZMS.WardAdmin.Models.PatientFolder>
+@{
+    ViewData["Title"] = "DisplayAll";
+}
+
+
+@{
+    Layout = "_WardAdminLayout";
+}
+
+<link rel="stylesheet" href="~/css/Doctor.css" asp-append-version="true" />
+
+
+<h1>Patients</h1>
+
+<a href="@Url.Action("PatientsPDF", "WardAdmin")" class="btn btn-primary">Download PDF</a>
+
+<div class="my-2">
+    @* <a href="/Person/Add" class="btn btn-info my-2">Add more</a> *@
+
+    <a asp-action="AddPatientFolder" class="btn btn-info my-2">Add more</a>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th></th>
+                <th>FirstName</th>
+                <th>LastName</th>
+                <th>AdmissionTime</th>
+                <th>Medication</th>
+                <th>Allergy</th>
+                <th>Condition</th>
+                <th>Doctor</th>
+                <th>Status</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var person in Model)
+            {
+                <tr>
+                    <td>@person.PatientFolderID</td>
+                    <td>@person.PatientName</td>
+                    <td>@person.Surname</td>
+                    <td>@person.AdmissionTime</td>
+                    <td>@person.MedicationName</td>
+                    <td>@person.AllergyName</td>
+                    <td>@person.ConditionName</td>
+                    <td>@person.FirstNane   @person.LastName</td>
+                    <td>@person.AdmissionStatus</td>
+                    <td>
+                        <a asp-action="EditPatientFolder" asp-controller="WardAdmin" asp-route-id="@person.PatientFolderID" class="btn btn-success">Edit</a>
+
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>
+
+

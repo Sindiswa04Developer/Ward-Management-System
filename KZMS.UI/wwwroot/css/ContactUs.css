@@ -1,0 +1,57 @@
+﻿body {
+    background-image: url("../Pictures/LoginPage.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.contact-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 60px;
+    justify-content: center; /* Center cards horizontally */
+    margin: 0 auto; /* Center container horizontally */
+    padding: 20px; /* Optional: add padding for spacing */
+    position: absolute; /* Use absolute positioning to control placement */
+    top: 50%; /* Move down to the middle of the viewport */
+    transform: translateY(-50%); /* Adjust vertical centering */
+    left: 0;
+    right: 0;
+}
+
+.contact-card {
+    width: 200px; /* Adjust size as needed */
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.2); /* Transparent white background */
+    backdrop-filter: blur(10px); /* Blur effect for glass effect */
+    border: 1px solid rgba(255, 255, 255, 0.5); /* Slightly visible border for glass effect */
+    transition: transform 0.3s;
+}
+
+    .contact-card:hover {
+        transform: scale(1.05);
+    }
+
+    .contact-card img {
+        width: 100px; /* Adjust size as needed */
+        height: auto;
+    }
+
+    .contact-card p {
+        margin: 10px 0 0;
+        font-size: 14px;
+        color: #fff; /* Text color for readability on glass */
+        text-shadow: 1px 1px 0 #000, /* Horizontal and vertical offset with black color */
+        -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000; /* Create the appearance of a black outline around text */
+    }
+
+    .contact-card a {
+        text-decoration: none; /* Remove underlines from links */
+        color: inherit; /* Inherit color from parent, usually the text color of the card */
+    }

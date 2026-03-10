@@ -1,0 +1,72 @@
+﻿@model IEnumerable<KZMS.Adminstrator.Model.EmployeeOccupation>
+
+@{
+    Layout = "_AdminDashboard";
+}
+
+@{
+    ViewBag.Title = "Active Employees by Occupation";
+}
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" asp-append-version="true">
+<h1 style="text-align: center;" class="text-black">Active Employees by Occupation</h1>
+
+<div class="d-flex justify-content-end">
+            <a class="btn btn-primary mb-3" asp-controller="Administrator" asp-action="GetAllBusinessInfo">
+                Business Info
+            </a>
+        </div
+
+<div style="display: flex; justify-content: center; align-items: flex-start; height: 100vh; padding-top: 20px;">
+    <canvas id="barChart" width="150" height="50"></canvas> <!-- Set width to 150 and height to 50 -->
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"asp-append-version="true" ></script>
+<script asp-append-version="true">
+    var ctx = document.getElementById('barChart').getContext('2d');
+
+    // Prepare data for the chart
+    var labels = @Html.Raw(Json.Serialize(Model.Select(x => x.Occupation)));
+    var data = @Html.Raw(Json.Serialize(Model.Select(x => x.ActiveCount)));
+
+    // Total count for percentage calculation
+    var totalCount = data.reduce((a, b) => a + b, 0); // Calculate total count
+
+    // Convert counts to percentages
+    var percentages = data.map(count => (count / totalCount) * 100); // Convert to percentage
+
+    var myChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Active Employees (%)',
+                data: percentages, // Use percentages for data
+                backgroundColor: 'rgba(135, 206, 250, 0.5)',
+                borderColor: 'rgba(0, 123, 255, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100, // Set maximum value for y-axis to 100
+                    ticks: {
+                        callback: function (value) {
+                            return value.toFixed(0) + '%'; // Display as percentages
+                        }
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+<style>
+    /* Optional: Set canvas style for responsiveness */
+    canvas {
+        max-width: 100%;
+        height: auto;
+    }
+</style>

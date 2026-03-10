@@ -1,0 +1,64 @@
+﻿@model KZMS.Adminstrator.Model.Allergies
+
+@{
+    Layout = "_AdminDashboard";
+}
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" asp-append-version="true">
+<link href="~/css/forms styling.css" rel="stylesheet" asp-append-version="true" />
+
+<a href="/Administrator/GetAllAllergies" class="my-2 btn btn-primary">Display Allergies</a>
+
+
+
+<div class="AddAllergy">
+
+    <form asp-action="AddAllergy" method="post">
+
+        <div class="mb-3">
+            <label asp-for="AllergyName" class="form-label">Allergy Name</label>
+            <input asp-for="AllergyName" type="text" class="form-control">
+
+            <span class="text-danger" asp-validation-for="AllergyName"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Type" class="form-label">Allergy Type</label>
+            <select asp-for="Type" type="text" class="form-control">
+                <option value="">-- Select Allergy Type --</option>
+                <option value="Food Allergy">Food Allergy</option>
+                <option value="Drug Allergy">Drug Allergy</option>
+                <option value="Latex Allergy">Latex Allergy</option>
+                <option value="Pet Allergy">Pet Allergy</option>
+                <option value="Pollen">Pollen</option>
+                <option value="Hay Fever">Hay Fever</option>
+                <option value="Asthma">Asthma</option>
+                <option value="Mold Allergy">Mold Allergy</option>
+                <option value="Skin Allergy">Skin Allergy</option>
+                <option value="Hives Allergy">Hives Allergy</option>
+            </select>
+            <span class="text-danger" asp-validation-for="Type"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Symptoms" class="form-label">Symptoms</label>
+            <textarea asp-for="Symptoms" type="text" class="form-control">
+            </textarea>
+
+            <span class="text-danger" asp-validation-for="Symptoms"></span>
+        </div>
+
+
+        <div class="mb-3">
+            <label asp-for="Treatment" class="form-label">Treatment</label>
+            <textarea asp-for="Treatment" type="text" class="form-control">
+            </textarea>
+
+            <span class="text-danger" asp-validation-for="Treatment"></span>
+        </div>
+
+        <div class="mb-3">
+            <button type="submit" class="btn btn-primary">Add Allergy</button>
+        </div>
+
+    </form>
+</div>

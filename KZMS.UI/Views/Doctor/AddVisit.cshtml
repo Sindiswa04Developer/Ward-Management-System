@@ -1,0 +1,37 @@
+﻿@model KZMS.Doctor.Model.Visit
+
+@{
+    Layout = "_DoctorLayout";
+}
+
+<div class="AddVisit">
+
+    <form asp-action="AddVisit" method="post">
+
+        <div class="mb-3">
+            <label asp-for="PatientID" class="form-label">Patient Name</label>
+            <select asp-for="PatientID" asp-items="@ViewBag.PatientList" class="form-control">
+                <option>Select</option>
+            </select>
+
+            <span class="text-danger" asp-validation-for="PatientID"></span>
+        </div>
+
+
+        <div class="mb-3">
+            <label asp-for="Date" class="form-label">Date</label>
+            <input asp-for="Date" type="datetime-local" class="form-control" />
+
+            <span class="text-danger" asp-validation-for="Date"></span>
+        </div>
+
+        <div class="mb-3">
+            <button type="submit" class="btn btn-primary">Add</button>
+        </div>
+
+        <a href="/Doctor/GetVisit" class="btn btn-primary">Display All</a>
+
+    </form>
+
+</div>
+

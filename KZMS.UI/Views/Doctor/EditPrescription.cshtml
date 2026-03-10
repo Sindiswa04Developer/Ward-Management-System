@@ -1,0 +1,60 @@
+﻿@model KZMS.Doctor.Model.SendPrescription
+@{
+    Layout = "_DoctorLayout";
+}
+
+<div class="EditPrescription">
+
+<form asp-action="EditPrescription" method="post">
+
+    <input asp-for="Prescription.PrescriptionID" type="hidden" class="form-control" />
+
+    <div class="mb-3">
+        <label asp-for="Prescription.PatientID" class="form-label">Patient Name</label>
+        <select asp-for="Prescription.PatientID" asp-items="@ViewBag.PatientList" class="form-control">
+            <option>Select</option>
+        </select>
+
+        <span class="text-danger" asp-validation-for="Prescription.PatientID"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Prescription.ScriptManagerID" class="form-label">Script Manager</label>
+            <select asp-for="Prescription.ScriptManagerID" asp-items="@ViewBag.ScriptManagerList" class="form-control">
+            <option>Select</option>
+        </select>
+
+            <span class="text-danger" asp-validation-for="Prescription.ScriptManagerID"></span>
+    </div>
+
+
+        <div class="mb-3">
+            <label asp-for="Prescription.MedicationID" class="form-label">Medication</label>
+            <select asp-for="Prescription.MedicationID" asp-items="@ViewBag.MedicationList" class="form-control">
+                <option>Select</option>
+            </select>
+
+            <span class="text-danger" asp-validation-for="Prescription.MedicationID"></span>
+        </div>
+
+    <div class="mb-3">
+        <label asp-for="Prescription.Description" class="form-label">Description</label>
+        <textarea class="form-control" asp-for="Prescription.Description" rows="3"></textarea>
+        <span class="text-danger" asp-validation-for="Prescription.Description"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Prescription.Date" class="form-label">Date</label>
+        <input asp-for="Prescription.Date" type="date" class="form-control" />
+
+        <span class="text-danger" asp-validation-for="Prescription.Date"></span>
+    </div>
+
+    <div class="mb-3">
+        <button type="submit" class="btn btn-primary">Send</button>
+    </div>
+
+    <a href="/Doctor/GetPrescription" class="btn btn-primary">Display All</a>
+
+</form>
+</div>

@@ -1,0 +1,85 @@
+﻿body {
+    margin-bottom: 60px;
+    background-image: url("/Images/HomePage.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    animation: change 20s infinite ease-in-out;
+    
+}
+
+@keyframes change {
+    0% {
+        background-image: url(/Images/HomePage.jpg)
+    }
+
+    40% {
+        background-image: url(/Images/HomePage3.jpg)
+    }
+
+    60% {
+        background-image: url(/Images/HomePage1.jpeg)
+    }
+
+    80% {
+        background-image: url(/Images/HomePage4.jpeg)
+    }
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    padding: 14px;
+    background: white;
+    width: 470px;
+    height: 50px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.search-input {
+    font-size: 16px;
+    font-family: 'Lexend', sans-serif;
+    color: grey;
+    margin-left: 14px;
+    outline: none;
+    border: none;
+    background: white;
+}
+
+.search-icon {
+    position: absolute;
+    left: 18em;
+}
+
+
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    background-color: #333;
+    color: #fff;
+}
+.icon {
+    text-shadow: 0 0 4px white; /* White outline effect */
+}
+
+a:visited {
+    color: #FFFFFF; /* White text for visited links */
+    text-decoration: none; /* Remove underline */
+}
+
+icon:link {
+    color: #FFFFFF; /* White text for visited links */
+    text-decoration: none; /* Remove underline */
+}
+
+/*.about_container {
+    position: relative;
+    top: 650px;
+    color: black
+}
+*/

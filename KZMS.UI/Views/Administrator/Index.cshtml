@@ -1,0 +1,59 @@
+﻿@inject KZMS.UI.Services.IUserInfoService UserInfoService
+
+@{
+    Layout = "_AdminLayout";
+}
+
+@* <h1>Welcome</h1> *@
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" asp-append-version="true">
+<link href="~/css/style.css" rel="stylesheet" />
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("TotalOccupation", "Administrator")",
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: OnSuccessWhere,
+            });
+
+            function OnSuccessWhere(data) {
+                const barChart = document.getElementById("barChart").getContext('2d');
+                var _occupation = data[0];
+                var _total = data[1];
+
+                var colors = ["yellow", "blue", "red", "pink", "purple"];
+
+                new Chart(barChart, {
+                    type: 'bar',
+                    data: {
+                        labels: _occupation,
+                        datasets: [{
+                            label: "Total Occupation",
+                            backgroundColor: colors,
+                            data: _total,
+                            borderWidth: 1,
+                        }]
+                    },
+                    options: {
+                        responsive: true
+                    }
+                });
+            }
+        });
+    </script>
+}
+
+<div class="row">
+    <div class="col-6">
+    
+        <div class="w-100 h-100 d-flex flex-column">
+            <h4>Total Occupation</h4>
+            <canvas id="barChart" class="w-75 h-100"></canvas>
+        </div>
+    </div>
+</div>

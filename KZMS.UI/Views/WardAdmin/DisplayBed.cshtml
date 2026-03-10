@@ -1,0 +1,50 @@
+﻿@model IEnumerable<KZMS.WardAdmin.Models.Bed>
+@{
+    ViewData["Title"] = "DisplayAssignment";
+}
+
+
+@{
+    Layout = "_WardAdminLayout";
+}
+
+<link rel="stylesheet" href="~/css/Doctor.css" asp-append-version="true" />
+
+
+
+<h2>Bed Availability</h2>
+<div class="my-2">
+    @* <a href="/Person/Add" class="btn btn-info my-2">Add more</a> *@
+
+    <a asp-action="AddBed" class="btn btn-info my-2">Add more</a>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                
+                <th>Bed</th>
+                <th>Ward</th>
+                <th>Status</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var Assign in Model)
+            {
+                <tr>
+
+                    <td>@Assign.BedID</td>
+                    <td>@Assign.WardName</td>
+                    <td>@Assign.Status</td>
+
+                    <td>
+                        <a asp-action="EditBed" asp-controller="WardAdmin" asp-route-id="@Assign.BedID" class="btn btn-success">Edit</a>
+
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>
+

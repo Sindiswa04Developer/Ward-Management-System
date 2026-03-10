@@ -1,0 +1,64 @@
+﻿@model IEnumerable<KZMS.Adminstrator.Model.Medication>
+
+@{
+    Layout = "_AdminDashboard";
+}
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" asp-append-version="true">
+<link href="~/css/alertsstyles.css" rel="stylesheet" asp-append-version="true" />
+<div class="alert-container" id="alertContainer" style="display: @(TempData["msg"] != null ? "flex" : "none");">
+    @if (TempData["msg"] != null)
+    {
+        var msgType = TempData["msgType"];
+        <div class="alert alert-@msgType" role="alert">
+            @TempData["msg"]
+            <button class="close-btn" onclick="closeAlert();">&times;</button>
+        </div>
+    }
+</div>
+<h1 class="text-center text-black">List of Medication</h1>
+
+
+<div class="my-2">
+    @* <a href="/Person/Add" class="btn btn-info my-2">Add more</a> *@
+
+    <div class="d-flex justify-content-end">
+        <a class="btn btn-primary mb-3" asp-controller="Administrator" asp-action="AddMedication">
+            <i class="bi bi-plus"></i> Add Medication
+        </a>
+    </div>
+
+    <table class="table-dark text-white">
+        <thead>
+            <tr>
+                <th>Medication Name</th>
+                <th>Drug Code</th>
+                <th>Type</th>
+                <th>Description</th>
+                <th>Stock Received</th>
+                <th>Current Stock</th>
+                <th>Action</th>
+                
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var Medication in Model)
+            {
+                <tr class="table-dark text-black">
+                    <td>@Medication.MedicationName</td>
+                    <td>@Medication.DrugCode</td>
+                    <td>@Medication.Type</td>
+                    <td>@Medication.Description</td>
+                    <td>@Medication.StockReceived</td>
+                    <td>@Medication.CurrentStock</td>
+
+                  
+                    <td>
+                        <a asp-action="EditMedication" asp-route-id="@Medication.MedicationID" class="btn btn-success">Edit</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>
+<script src="~/js/alertsfunction.js" asp-append-version="true"></script>

@@ -1,0 +1,173 @@
+﻿
+@{
+    Layout = "_AdminDashboard";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Combined Report</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" asp-append-version="true"></script>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" asp-append-version="true">
+    <style>
+        .chart-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: auto;
+            margin: auto;
+        }
+
+        canvas {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center text-black mb-4">Combined Report</h1>
+        <div class="row">
+            <!-- Allergy Chart -->
+            <div class="col-md-4 mb-4">
+                <h3 class="text-center">Allergy Chart</h3>
+                <div class="chart-container">
+                    <canvas id="allergyChart" style="max-width: 300px; max-height: 300px;"></canvas>
+                </div>
+            </div>
+            <!-- Medical Conditions Chart -->
+            <div class="col-md-4 mb-4">
+                <h3 class="text-center">Medical Conditions Chart</h3>
+                <div class="chart-container">
+                    <canvas id="conditionChart" style="max-width: 300px; max-height: 300px;"></canvas>
+                </div>
+            </div>
+            <!-- Capacity Overview Chart -->
+            <div class="col-md-4 mb-4">
+                <h3 class="text-center">Capacity Overview</h3>
+                <div class="chart-container">
+                    <canvas id="capacityChart" style="max-width: 300px; max-height: 300px;"></canvas>
+                </div>
+            </div>
+            <!-- Consumables Levels Chart -->
+            <div class="col-md-4 mb-4">
+                <h3 class="text-center">Consumables Levels</h3>
+                <div class="chart-container">
+                    <canvas id="consumablesChart" style="max-width: 300px; max-height: 300px;"></canvas>
+                </div>
+            </div>
+            <!-- Medication Levels Chart -->
+            <div class="col-md-4 mb-4">
+                <h3 class="text-center">Medication Levels</h3>
+                <div class="chart-container">
+                    <canvas id="medicationChart" style="max-width: 300px; max-height: 300px;"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script asp-append-version="true">
+        // Allergy Chart
+        const allergyData = {
+            labels: @Html.Raw(Json.Serialize(ViewBag.AllergyLabels)),
+            datasets: [{
+                label: 'Allergy Counts',
+                data: @Html.Raw(Json.Serialize(ViewBag.AllergyCounts)),
+                backgroundColor: ['rgba(255, 99, 132, 0.2)', 'rgba(54, 162, 235, 0.2)'],
+                borderColor: ['rgba(255, 99, 132, 1)', 'rgba(54, 162, 235, 1)'],
+                borderWidth: 1
+            }]
+        };
+        new Chart(document.getElementById('allergyChart'), {
+            type: 'pie',
+            data: allergyData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: true
+            }
+        });
+
+        // Medical Conditions Chart
+        const conditionData = {
+            labels: @Html.Raw(Json.Serialize(ViewBag.ConditionLabels)),
+            datasets: [{
+                label: 'Medical Conditions Counts',
+                data: @Html.Raw(Json.Serialize(ViewBag.ConditionCounts)),
+                backgroundColor: ['rgba(255, 99, 132, 0.2)', 'rgba(54, 162, 235, 0.2)'],
+                borderColor: ['rgba(255, 99, 132, 1)', 'rgba(54, 162, 235, 1)'],
+                borderWidth: 1
+            }]
+        };
+        new Chart(document.getElementById('conditionChart'), {
+            type: 'pie',
+            data: conditionData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: true
+            }
+        });
+
+        // Capacity Overview Chart
+        const capacityData = {
+            labels: @Html.Raw(Json.Serialize(ViewBag.CapacityLabels)),
+            datasets: [{
+                label: 'Capacity Percentage',
+                data: @Html.Raw(Json.Serialize(ViewBag.CapacityCounts)),
+                backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                borderColor: 'rgba(75, 192, 192, 1)',
+                borderWidth: 1
+            }]
+        };
+        new Chart(document.getElementById('capacityChart'), {
+            type: 'bar',
+            data: capacityData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: true
+            }
+        });
+
+        // Consumables Levels Chart
+        const consumableData = {
+            labels: @Html.Raw(Json.Serialize(ViewBag.ConsumableLabels)),
+            datasets: [{
+                label: 'Consumables Stock Levels',
+                data: @Html.Raw(Json.Serialize(ViewBag.ConsumableCounts)),
+                backgroundColor: 'rgba(153, 102, 255, 0.2)',
+                borderColor: 'rgba(153, 102, 255, 1)',
+                borderWidth: 1
+            }]
+        };
+        new Chart(document.getElementById('consumablesChart'), {
+            type: 'bar',
+            data: consumableData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: true
+            }
+        });
+
+        // Medication Levels Chart
+        const medicationData = {
+            labels: @Html.Raw(Json.Serialize(ViewBag.MedicationLabels)),
+            datasets: [{
+                label: 'Medication Levels',
+                data: @Html.Raw(Json.Serialize(ViewBag.MedicationCounts)),
+                backgroundColor: 'rgba(255, 206, 86, 0.2)',
+                borderColor: 'rgba(255, 206, 86, 1)',
+                borderWidth: 1
+            }]
+        };
+        new Chart(document.getElementById('medicationChart'), {
+            type: 'bar',
+            data: medicationData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: true
+            }
+        });
+    </script>
+</body>
+</html>

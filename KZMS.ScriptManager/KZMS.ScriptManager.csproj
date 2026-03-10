@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net7.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Folder Include="Repository\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\KZMS.Adminstrator\KZMS.Adminstrator.csproj" />
+    <ProjectReference Include="..\KZMS.Auth\KZMS.Auth.csproj" />
+    <ProjectReference Include="..\KZMS.DataAccess\KZMS.DataAccess.csproj" />
+    <ProjectReference Include="..\KZMS.Doctor\KZMS.Doctor.csproj" />
+    <ProjectReference Include="..\KZMS.UI\KZMS.UI.csproj" />
+    <ProjectReference Include="..\WardAdministrator\KZMS.WardAdministrator.csproj" />
+  </ItemGroup>
+
+</Project>

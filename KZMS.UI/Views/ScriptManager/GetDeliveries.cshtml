@@ -1,0 +1,51 @@
+﻿@model IEnumerable<KZMS.SCRIPTMANAGER.Model.Delivery>
+@{
+    Layout = "_ScriptManagerDashboard";
+}
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" asp-append-version="true">
+<link href="~/css/alertsstyles.css" rel="stylesheet" asp-append-version="true" />
+<div class="alert-container" id="alertContainer" style="display: @(TempData["msg"] != null ? "flex" : "none");">
+    @if (TempData["msg"] != null)
+    {
+        var msgType = TempData["msgType"];
+        <div class="alert alert-@msgType" role="alert">
+            @TempData["msg"]
+            <button class="close-btn" onclick="closeAlert();">&times;</button>
+        </div>
+    }
+</div>
+
+<h1 class="text-center text-black">Recorded Deliveries</h1>
+
+<div class="d-flex justify-content-end">
+    <a class="btn btn-primary mb-3" asp-controller="ScriptManager" asp-action="RecordDelivery">
+        <i class="bi bi-pencil"></i>
+        Record Deliveries
+    </a>
+</div>
+
+<table class="table-dark text-white">
+    <thead>
+        <tr>
+            <th>Ward</th>
+            <th>Medication</th>
+            <th>Quantity</th>
+            <th>Received By</th>
+            <th>Date Received</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var Delivery in Model)
+        {
+            <tr class="table-dark text-dark">
+                <td>@Delivery.Ward</td>
+                <td>@Delivery.Medication</td>
+                <td>@Delivery.Quantity</td>
+                <td>@Delivery.ScriptManager</td>
+                <td>@Delivery.Date</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<script src="~/js/alertsfunction.js" asp-append-version="true"></script>
+

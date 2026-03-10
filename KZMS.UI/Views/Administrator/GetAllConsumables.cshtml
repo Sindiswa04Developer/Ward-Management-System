@@ -1,0 +1,63 @@
+﻿@model IEnumerable<KZMS.Adminstrator.Model.Consumables>
+
+@{
+    Layout = "_AdminDashboard";
+}
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" asp-append-version="true">
+<link href="~/css/alertsstyles.css" rel="stylesheet" asp-append-version="true" />
+<div class="alert-container" id="alertContainer" style="display: @(TempData["msg"] != null ? "flex" : "none");">
+    @if (TempData["msg"] != null)
+    {
+        var msgType = TempData["msgType"];
+        <div class="alert alert-@msgType" role="alert">
+            @TempData["msg"]
+            <button class="close-btn" onclick="closeAlert();">&times;</button>
+        </div>
+    }
+</div>
+<h1 class="text-center text-black">List of Consumables</h1>
+
+
+<div class="my-2">
+    @* <a href="/Person/Add" class="btn btn-info my-2">Add more</a> *@
+
+
+    <div class="d-flex justify-content-end">
+        <a class="btn btn-primary mb-3" asp-controller="Administrator" asp-action="AddConsumables">
+            <i class="bi bi-plus"></i> Add Consumables
+        </a>
+    </div>
+
+    <table class="table-dark text-white">
+        <thead>
+            <tr>
+                <th>Consumable Name</th>
+                <th>Type</th>
+                <th>Description</th>
+                <th>Stock Received</th>
+                <th>Current Stock</th>
+                
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var Consumables in Model)
+            {
+                <tr class="table-dark text-dark">
+                    <td>@Consumables.Name</td>
+                    <td>@Consumables.Type</td>
+                    <td>@Consumables.Description</td>
+                    <td>@Consumables.StockReceived</td>
+                    <td>@Consumables.CurrentStock</td>
+                    
+                    <td>
+                        <a asp-action="EditConsumable" asp-route-id="@Consumables.ConsumablesID" class="btn btn-success">Edit</a>
+                       @*  <a href="/Administrator/DeleteConsumable? id=@Consumables.ConsumablesID" class="btn btn-danger" onclick="return window.confirm('Are you sure to delete this record?')" class="btn btn-danger">Delete</a> *@
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>
+<script src="~/js/alertsfunction.js" asp-append-version="true"></script>

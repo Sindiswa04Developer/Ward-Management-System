@@ -1,0 +1,67 @@
+﻿@model KZMS.SisterNurse.Models.RecordVitals;
+@{
+    Layout = "_SisterNurseLayout";
+}
+
+<form asp-action="RecordVitals" method="post">
+    <h3>Patient Vitals</h3>
+    <div class="mb-3">
+        <label asp-for="patientID" class="form-label">Patient Name</label>
+        <select asp-for="patientID" asp-items="@ViewBag.PatientList" class="form-control">
+            <option>Select</option>
+        </select>
+
+        <span class="text-danger" asp-validation-for="patientID"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="nurseID" class="form-label">Nurse Name</label>
+        <select asp-for="nurseID" asp-items="@ViewBag.NurseList" class="form-control">
+            <option>Select</option>
+        </select>
+
+        <span class="text-danger" asp-validation-for="patientID"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="weight" class="form-label">Weight</label>
+        <input asp-for="weight" type="text" class="form-control" required>
+
+        <span class="text-danger" asp-validation-for="weight"></span>
+    </div>
+    <div class="mb-3">
+
+        <label asp-for="heartRate" class="form-label">Heart Rate</label>
+        <input asp-for="heartRate" type="text" class="form-control" required>
+
+        <span class="text-danger" asp-validation-for="heartRate"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="bloodPressure" class="form-label">Blood Pressure</label>
+        <input asp-for="bloodPressure" type="text" class="form-control" required>
+
+        <span class="text-danger" asp-validation-for="bloodPressure"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="sugarLevels" class="form-label">Sugar Levels</label>
+        <input asp-for="sugarLevels" type="text" class="form-control" required>
+        <span class="text-danger" asp-validation-for="sugarLevels"></span>
+
+    </div>
+    <div class="mb-3">
+        <label asp-for="painDegree" class="form-label">Pain Level</label>
+        <input asp-for="painDegree" type="text" class="form-control">
+        <span class="text-danger" asp-validation-for="painDegree"></span>
+
+    </div>
+    <div class="mb-3">
+        <label asp-for="temperature" class="form-label">Temparature</label>
+        <input asp-for="temperature" type="text" class="form-control">
+        <span class="text-danger" asp-validation-for="temperature"></span>
+
+    </div>
+
+
+    <div class="mb-3">
+        <button type="submit" class="btn btn-primary">Save</button>
+    </div>
+
+</form>

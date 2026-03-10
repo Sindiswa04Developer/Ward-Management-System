@@ -1,0 +1,414 @@
+﻿body {
+    position: relative; /* Required for positioning the pseudo-element*/ 
+    height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;  /*Prevent scrolling if necessary*/ 
+}
+
+    body::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: url("../Pictures/LoginPage.jpg");
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        filter: blur(8px); /* Adjust blur intensity */
+        z-index: -1; /* Place it behind the content */
+    }
+
+.content {
+    position: relative; /* Ensure content is above the blurred image */
+    z-index: 1; /* Bring content above the background */
+    color: white; /* Text color for visibility */
+    padding: 20px; /* Add some padding */
+}
+
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #0077B6;
+    padding: 10px 20px;
+}
+
+.logo img {
+    height: 40px;
+}
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+}
+
+    .nav-icons i {
+        color: white;
+        margin-left: 20px;
+        font-size: 24px;
+        cursor: pointer;
+    }
+
+        .nav-icons i:hover {
+            color: #ddd;
+        }
+
+.main-content {
+    display: flex;
+    flex: 1;
+    height: calc(100vh - 60px);
+}
+
+.sidebar-left {
+    width: 300px;
+    background-color: #003049;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.sidebar-section-top {
+    background-color: #0077B6;
+    padding: 15px;
+    height: 40%;
+    justify-content: flex-end;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-section.sidebar-section-top h2 {
+    margin: 10px; /* Remove default margin */
+    font-size: 2.2rem; /* Adjust font size if needed */
+    margin-bottom: 45px
+}
+
+.sidebar-section-bottom {
+    background-color: #002636;
+    padding: 20px;
+    height: 60%;
+    position: relative;
+}
+
+    .sidebar-section-bottom i {
+        font-size: 24px;
+        color: white;
+        vertical-align: middle;
+        margin-right: 10px;
+    }
+
+    .sidebar-section-bottom .icon-text {
+        display: flex;
+        align-items: center;
+        color: white;
+        margin-bottom: 20px;
+    }
+
+    .sidebar-section-bottom a {
+        color: white;
+        text-decoration: none;
+        display: block;
+        margin-bottom: 15px;
+        font-size: 16px;
+    }
+
+        .sidebar-section-bottom a:hover {
+            text-decoration: underline;
+        }
+
+.button {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    padding: 10px 20px;
+    background-color: #0077B6;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+    .button:hover {
+        background-color: #005f73;
+    }
+
+.content {
+    flex: 1;
+    padding: 15px;
+    position: relative; /* Ensure modal is positioned relative to .content */
+}
+
+.footer {
+    background-color: #0077B6;
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: end;
+    align-items: end;
+}
+
+    .footer i {
+        margin: 0 10px;
+        font-size: 24px;
+        cursor: pointer;
+    }
+
+        .footer i:hover {
+            color: #ddd;
+        }
+
+/* Custom modal styles */
+.custom-modal {
+    display: none;
+    position: absolute; /* Position relative to .content */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1050;
+    background-color: white;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    border-radius: 8px;
+    width: 50%;
+    max-width: 600px; /* Optional: Max width for the modal */
+}
+
+.custom-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e5e5e5;
+    padding-bottom: 10px;
+}
+
+.custom-modal-body {
+    margin-top: 20px;
+}
+
+.custom-modal-footer {
+    margin-top: 20px;
+    display: flex; /* Creates a flex container */
+    justify-content: flex-end; /* Aligns buttons towards the end */
+    gap: 10px; /* Adjust the gap between the buttons */
+}
+
+.btn-primary {
+    background-color: green; /* Green background for primary button */
+    border: none; /* Remove default border */
+    color: white; /* White text color */
+}
+
+    .btn-primary:hover {
+        background-color: darkgreen; /* Darker green on hover */
+    }
+
+.btn-secondary {
+    background-color: red; /* Red background for secondary button */
+    border: none; /* Remove default border */
+    color: white; /* White text color */
+}
+
+    .btn-secondary:hover {
+        background-color: darkred; /* Darker red on hover */
+    }
+
+/* Flexbox layout for form fields */
+.form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem; /* Space between form groups */
+}
+
+.form-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+.form-label {
+    width: 150px;
+    text-align: right;
+    margin-right: 10px; /* Space between label and input */
+}
+
+.form-control {
+    flex: 1;
+    max-width: 300px; /* Optional: Limit maximum width */
+}
+
+.btn-close {
+    background-color: red; /* Red background for the button */
+    border: none; /* Remove default border */
+    color: black; /* White icon color */
+    border-radius: 50%; /* Make the button round */
+    width: 30px; /* Width of the button */
+    height: 30px; /* Height of the button */
+    display: flex; /* Center the icon */
+    justify-content: center;
+    align-items: center;
+}
+
+.custom-modal-footer {
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px; /* Adjust space between buttons */
+}
+
+.btn-primary {
+    background-color: green;
+    border: none;
+    color: white;
+}
+
+    .btn-primary:hover {
+        background-color: darkgreen;
+    }
+
+.btn-secondary {
+    background-color: red;
+    border: none;
+    color: white;
+}
+
+    .btn-secondary:hover {
+        background-color: darkred;
+    }
+
+.btn-close {
+    /* background-color: red; */
+    border: none;
+    color: white;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+    .btn-close::before {
+        content: '×';
+        font-size: 20px;
+        /* background-color: red; */
+    }
+
+    .btn-close:hover {
+    }
+
+.form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.form-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-label {
+    width: 150px;
+    text-align: right;
+    margin-right: 10px;
+}
+
+.form-control {
+    flex: 1;
+    max-width: 300px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table, th, td {
+    border: 1px solid black;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+}
+
+.custom-modal-body {
+    margin-top: 20px;
+}
+
+th {
+    display: table-cell;
+    visibility: visible;
+}
+
+a:before {
+    color: #FFFFFF; /* White text for visited links */
+    text-decoration: none; /* Remove underline */
+}
+
+.icon {
+    text-shadow: 0 0 4px white; /* White outline effect */
+    color: #FFFFFF; /* White text for visited links */
+    text-decoration: none; /* Remove underline */
+}
+a {
+    text-decoration: none; 
+}
+.footer i {
+    color: white; 
+}
+
+.content p {
+    font-size: 40px;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+    -webkit-text-stroke: 1px black; 
+    text-stroke: 1px black; 
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+.profile {
+    width: 80px; 
+    height: 80px; 
+    border-radius: 50%; 
+    border: 2px solid #ccc; 
+}
+
+.nav-icons {
+    position: relative; 
+}
+
+.badge {
+    display: inline-flex; 
+    align-items: center; 
+    justify-content: center; 
+    position: absolute; 
+    top: -5px; 
+    right: -10px; 
+    color: white; 
+    background-color: red; 
+    border-radius: 50%; 
+    height: 20px;
+    width: 20px; 
+    font-size: 12px; 
+    text-align: center; 
+}
+.bg-white {
+    background-color: white;
+}
+
+
+
+

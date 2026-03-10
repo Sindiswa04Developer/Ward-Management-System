@@ -1,0 +1,30 @@
+﻿
+/* Custom styles for the navbar and logo */
+.navbar {
+    background-color: #ffffff; /* White background */
+    /* border-bottom: 1px solid #ccc */ /* Bottom border */
+}
+
+.navbar-brand img {
+    max-width: 80px; /* Adjust max-width as needed */
+    height: auto; /* Maintain aspect ratio */
+    margin-right: 15px; /* Optional: Adjust margin for spacing */
+}
+
+.navbar-nav {
+    flex-grow: 1; /* Take up remaining space */
+}
+
+.nav-item {
+    margin-right: 10px; /* Optional: Adjust spacing between nav items */
+}
+footer {
+    background-color: lightgrey;
+    color: black;
+    padding: 10px;
+    text-align: center;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    right: 1px;
+}

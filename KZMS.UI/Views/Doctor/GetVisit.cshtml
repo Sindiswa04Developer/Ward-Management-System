@@ -1,0 +1,34 @@
+﻿@model KZMS.Doctor.Model.PatientVisit
+
+@{
+    Layout = "_DoctorLayout";
+}
+
+
+<h1>Schedule For Visits</h1>
+
+
+<div class="my-2">
+
+
+    <a asp-action="AddVisit" class="btn btn-info my-2">Add more</a>
+
+    <div class="row">
+        @foreach (var Visit in Model.visits)
+        {
+            <div class="card w-25">
+                <div class="image-container" style='position: relative;height:150px;width:150px;border-radius: 50%;background:#4070f4;padding:7px'>
+                    <img src="/Images//images (1).png" class="patient-image" style='position:relative;height:9rem;width:9rem;object-fit:cover;border-radius: 50%;border: 3px solid #fff' alt="@Visit.PatientName" />
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">@Visit.PatientName</h5>
+                    <p class="card-text">@Visit.Date</p>
+                </div>
+                <a asp-action="EditVisit" asp-route-id=@Visit.VisitID class="btn btn-info">Edit</a>
+                <a asp-action="DeleteVisit" asp-route-id=@Visit.VisitID class="btn btn-danger" onclick="return window.confirm('Are you sure to delete this record?')" class="btn btn-danger">Delete</a>
+            </div>
+        }
+    </div>
+
+
+</div>

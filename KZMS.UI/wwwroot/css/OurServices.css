@@ -1,0 +1,62 @@
+﻿body {
+    background-image: url("../Pictures/LoginPage.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+.services-container {
+    margin: 20px;
+}
+
+.services-row {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 40px; /* Space between rows */
+}
+
+.service-card {
+    width: 400px; /* Adjust size as needed */
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.2); /* Transparent white background */
+    backdrop-filter: blur(10px); /* Blur effect for glass effect */
+    border: 1px solid rgba(255, 255, 255, 0.5); /* Slightly visible border */
+    transition: transform 0.3s;
+}
+
+    .service-card:hover {
+        transform: scale(1.05);
+    }
+
+    .service-card img {
+        width: 100px; /* Adjust size as needed */
+        height: auto;
+    }
+
+    .service-card p {
+        margin: 10px 0 0;
+        font-size: 14px;
+        color: #fff; /* Text color for readability on glass */
+        text-shadow: 1px 1px 0 #000, /* Horizontal and vertical offset with black color */
+        -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000; /* Create the appearance of a black outline around text */
+    }
+
+    .service-card a {
+        display: inline-block; /* Ensure the link can be styled like a block element */
+        text-decoration: none; /* Remove underlines from links */
+        color: inherit; /* Inherit color from parent, usually the text color of the card */
+        /* Removed border styles from anchor tags */
+    }
+
+        .service-card a:hover {
+            /* Optional: You can add hover styles if needed */
+        }

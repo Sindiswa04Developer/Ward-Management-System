@@ -1,0 +1,58 @@
+﻿* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.body {
+    /*background: linear-gradient(90deg, rgba(2,0,36,1) 0%, rgb(75,14,154,1)35%, rgba(0,212,255,1) 100%);*/
+    font-family: 'Century Gothic';
+    background-image: url(/Images/LoginPage.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+form {
+    width: 40%;
+    background-color: white;
+    padding: 50px;
+    border-radius: 20px;
+}
+
+.btn-primary {
+    width: 100%;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(90deg, rgba(2,0,36,1) 0%, rgb(75,14,154,1)35%, rgba(0,212,255,1) 100%);
+}
+
+.form-control {
+    color: rgba(0,0,0,87);
+    border-bottom-color: rgba(0,0,0,47);
+    box-shadow: none !important;
+    border: none;
+    border-bottom: 1px solid;
+    border-radius: 4px 4px 0 0;
+}
+
+h4 {
+    font-size: 2rem !important;
+    font-weight: 700;
+}
+
+.form {
+    font-family: 800 !important;
+}
+
+@media only screen and (max-width:600px) {
+    form {
+        width: 100% !important;
+    }
+}
+
+@media (max-width:626px) {
+    form {
+        width: 100% !important;
+    }
+}
+}

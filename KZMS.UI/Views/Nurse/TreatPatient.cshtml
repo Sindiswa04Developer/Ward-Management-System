@@ -1,0 +1,58 @@
+﻿@model KZMS.Nurse.Models.Treatment;
+@{
+    Layout = "_NurseLayout";
+}
+<form asp-action="TreatPatient" method="post">
+    <h3>Patient Treatment</h3>
+
+    <div class="mb-3">
+        <label asp-for="patientID" class="form-label">Patient Name</label>
+        <select asp-for="patientID" asp-items="@ViewBag.PatientList" class="form-control">
+            <option>Select</option>
+        </select>
+
+        <span class="text-danger" asp-validation-for="patientID"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="userID" class="form-label">Nurse Name</label>
+        <select asp-for="userID" asp-items="@ViewBag.NurseList" class="form-control">
+            <option>Select</option>
+        </select>
+
+        <span class="text-danger" asp-validation-for="userID"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="medicationID" class="form-label">Medication Name</label>
+        <select asp-for="medicationID" asp-items="@ViewBag.medicationName" class="form-control">
+            <option>Select</option>
+        </select>
+
+        <span class="text-danger" asp-validation-for="medicationID"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="medicationID" class="form-label">Medication Code</label>
+        <select asp-for="medicationID" asp-items="@ViewBag.medicationCode" class="form-control">
+            <option>Select</option>
+        </select>
+
+        <span class="text-danger" asp-validation-for="medicationID"></span>
+    </div>
+    <div class="TreatPatient">
+        <label asp-for="Date" class="form-label">Date</label>
+        <input asp-for="Date" type="date" class="form-control">
+
+        <span class="text-danger" asp-validation-for="Date"></span>
+    </div>
+
+
+
+  <div>
+    <button type="submit" class="btn btn-primary">Save</button>
+    </div>
+    <div>
+        <button asp-action="DisplayAllTreatment" asp-controller="Nurse" type="submit" class="btn btn-primary">Display All</button>
+    </div>
+
+
+
+</form>

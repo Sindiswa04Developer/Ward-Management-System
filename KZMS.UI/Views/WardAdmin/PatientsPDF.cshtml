@@ -1,0 +1,71 @@
+﻿@model IEnumerable<KZMS.WardAdmin.Models.PatientFolder>
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Prescription Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        table, th, td {
+            border: 1px solid black;
+        }
+        th, td {
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <h2>Patients Report</h2>
+    <table>
+        <thead>
+            <tr>
+            
+                <th>Patient Name</th>
+                <th>Surname</th>
+                <th>Admission Time</th>
+                <th>Medication</th>
+                <th>Allergy</th>
+                <th>Condition</th>
+                <th>Doctor</th>
+             
+
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var person in Model)
+            {
+                <tr>
+               
+                    <td>@person.PatientName</td>
+                    <td>@person.Surname</td>
+                    <td>@person.AdmissionTime</td>
+                    <td>@person.MedicationName</td>
+                    <td>@person.AllergyName</td>
+                    <td>@person.ConditionName</td>
+                    <td>@person.FirstNane   @person.LastName</td>
+                    
+                    <td>@person.AdmissionStatus</td>
+                
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>
+

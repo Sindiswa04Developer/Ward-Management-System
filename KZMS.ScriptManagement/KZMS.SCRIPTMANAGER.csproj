@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net7.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Session" Version="2.2.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\KZMS.Adminstrator\KZMS.Adminstrator.csproj" />
+    <ProjectReference Include="..\KZMS.DataAccess\KZMS.DataAccess.csproj" />
+    <ProjectReference Include="..\KZMS.Nurse\KZMS.Nurse.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,78 @@
+﻿@inject KZMS.UI.Services.IUserInfoService UserInfoService
+@model KZMS.WardAdmin.Models.Dashboard.AvailableDoctorsTotal
+@{
+    Layout = "_WardAdminLayout";
+}
+<link href="~/css/style.css" rel="stylesheet" />
+
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("TotalPatientsAdmittedByDateTime", "WardAdmin")",
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: OnSuccessWhere,
+            });
+
+            function OnSuccessWhere(data) {
+                const barChart = document.getElementById("barChart").getContext('2d');
+                var _date = data[0];
+                var _total = data[1];
+
+                var colors = ["yellow", "blue", "red", "pink", "purple"];
+
+                new Chart(barChart, {
+                    type: 'bar',
+                    data: {
+                        labels: _date,
+                        datasets: [{
+                            label: "Total Admissions",
+                            backgroundColor: colors,
+                            data: _total,
+                            borderWidth: 1,
+                        }]
+                    },
+                    options: {
+                        responsive: true
+                    }
+                });
+            }
+        });
+    </script>
+    <div class="row rowChart my-5 h-100 p-3">
+        <div class="col-xl-4 col-lg-12 col-md-12 h-100 p-3">
+            <div>
+
+                <div style="
+              box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+              border-radius: 1rem;position:relative;left:50rem;bottom:6rem
+                ">
+                    <div class="pb-2"><h4 class="text-center">Admitted Patient Trends</h4></div>
+                    <canvas id="barChart" class="w-75 h-1000"></canvas>
+                    @* <canvas id="prescription-days" width="200" height="200"></canvas> *@
+                </div>
+            </div>
+        </div>
+
+       @*  ghhgh *@
+        <div class="col-md-12 col-xl-6 p-4">
+            <div class="row">
+                <div class="col-md-6 mb-4 stretch-card transparent h-100">
+                    @* <div class="card card-tale totalCard" style="background:#e4c1f9"> *@
+                    <div class="card card-tale totalCard" style="background:#eeb9a8;position:relative;right:18rem;bottom:6rem">
+                        <div class="card-body">
+                            <p class="mb-4 fs-5 fw-bold text-wrap">Total Available Doctors</p>
+                            <p class="fs-30 fs-2">@Model.TotalDoctors</p>
+
+                            <p class="fs-2"><i class="uil uil-prescription-bottle"></i></p>
+                        </div>
+                    </div>
+                </div>
+
+            
+        }

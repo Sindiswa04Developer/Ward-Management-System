@@ -1,0 +1,87 @@
+﻿@inject KZMS.UI.Services.IUserInfoService UserInfoService
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="icon" type="image/x-icon" href="~/Pictures/Logo.png" asp-append-version="true">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" asp-append-version="true" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" asp-append-version="true">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" asp-append-version="true">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" asp-append-version="true">
+    <link href="~/css/defaultaccountlayout.css" rel="stylesheet"asp-append-version="true" />
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="@Url.Content("~/Pictures/Logo.png")" alt="Logo" asp-append-version="true">
+        </div>
+        <div class="nav-icons">
+            <i class="fas fa-bell"></i>
+            @* <i class="fas fa-envelope"></i> *@
+        </div>
+    </nav>
+
+    <div class="main-content d-flex">
+        <nav class="sidebar-left">
+            <div class="sidebar-section sidebar-section-top">
+                @{
+                    string fullName = await UserInfoService.GetFullName();
+                    string imageBase64 = await UserInfoService.GetPicture();
+                    string imageSrc = $"data:image/jpeg;base64,{imageBase64}";
+                    string title = await UserInfoService.GetTitle();
+                    string Role = await UserInfoService.GetRole();
+                }
+
+
+                <div style="display: flex; align-items: center;">
+                    <img class="profile" src="@imageSrc" alt="Alternate Text" style="margin-right: 10px;" />
+                    <div>
+                        <h4 style="margin: 0;">@title</h4>
+                        <h4 style="margin: 0;">@fullName</h4>
+                    </div>
+                </div><br />
+                <br />
+                <h2>Administrator</h2>
+            </div>
+            <div class="sidebar-section sidebar-section-bottom">
+                <div class="icon-text">
+                    <i class="bi bi-house"></i>
+                    <span>Dashboard</span>
+                </div>
+                <a asp-controller="Administrator" asp-action="DisplayAll">Employees</a>
+                <a asp-controller="Administrator" asp-action="CapacityOverview">Manage Ward</a>
+                <a asp-controller="Administrator" asp-action="ConsumablesLevels">Consumables</a>
+                <a asp-controller="Administrator" asp-action="MedicationLevels">Manage Medication</a>
+                <a asp-controller="Administrator" asp-action="AllergyChart">Allergies</a>
+                <a asp-controller="Administrator" asp-action="MedicalConditionsChart">Medical Conditions</a>
+                <a asp-controller="Administrator" asp-action="ActiveEmployeesByOccupation">Business Info</a>
+                <a asp-controller="Administrator" asp-action="CombinedReport">Reports</a>
+                <a class="button" asp-controller="Home" asp-action="Logout">Logout</a>
+            </div>
+        </nav>
+        <div class="content flex-grow-1 p-4 @(ViewBag.UseWhiteBackground ?? false ? "bg-white" : "")">
+            <!-- Use flex-grow to take available space -->
+            @if ((bool)(ViewBag.ShowWelcomeMessage ?? true)) // Default to true
+            {
+                <p id="welcomeMessage">Welcome to Administrator Dashboard</p>
+            }
+            @RenderBody()
+        </div>
+    </div>
+
+    <footer class="footer">
+        <a asp-controller="Home" asp-action="Phone"><i class="bi bi-telephone"></i></a>
+        <a asp-controller="Home" asp-action="Facebook"><i class="bi bi-facebook"></i></a>
+        <a asp-controller="Home" asp-action="Twitter"><i class="bi bi-twitter"></i></a>
+        <a asp-controller="Home" asp-action="Instagram"><i class="bi bi-instagram"></i></a>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/popperjs/core@2.11.6/dist/umd/popper.min.js" asp-append-version="true"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.min.js" asp-append-version="true"></script>
+    <script src="~/js/dynamiccontentview.js" asp-append-version="true"></script>
+    <script src="~/css/hidewelcomemessage.js" asp-append-version="true"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+﻿@model KZMS.STOCKMANAGER.Models.Consumables
+
+
+@{
+    Layout = "_StockManagerDashboard";
+}
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" asp-append-version="true">
+<link href="~/css/forms styling.css" rel="stylesheet" asp-append-version="true" />
+<link href="~/css/alertsstyles.css" rel="stylesheet" asp-append-version="true" />
+<div class="alert-container" id="alertContainer" style="display: @(TempData["msg"] != null ? "flex" : "none");">
+    @if (TempData["msg"] != null)
+    {
+        var msgType = TempData["msgType"];
+        <div class="alert alert-@msgType" role="alert">
+            @TempData["msg"]
+            <button class="close-btn" onclick="closeAlert();">&times;</button>
+        </div>
+    }
+</div>
+
+<a href="/StockManager/GetAllConsumables" class="my-2 btn btn-primary">Display All Consumables</a>
+
+
+
+<div class="EditConsumable">
+
+    <form asp-controller="StockManager" asp-action="EditConsumable" method="post" enctype="multipart/form-data">
+
+        <input asp-for="ConsumablesID" type="hidden" />
+
+
+        <div class="mb-3">
+            <label asp-for="CurrentStock" class="form-label">Current Stock</label>
+            <input asp-for="CurrentStock" type="number" class="form-control">
+
+            <span class="text-danger" asp-validation-for="CurrentStock"></span>
+        </div>
+
+
+        <div class="mb-3">
+            <button type="submit" class="btn btn-primary">Update Consumable</button>
+        </div>
+       
+       
+    </form>
+
+</div>
+<script src="~/js/alertsfunction.js" asp-append-version="true"></script>

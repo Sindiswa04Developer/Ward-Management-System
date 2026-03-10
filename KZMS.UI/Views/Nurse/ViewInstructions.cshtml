@@ -1,0 +1,47 @@
+﻿@model KZMS.Nurse.Models.AddInstructions
+
+
+ @{
+    Layout = "_NurseLayout";
+}
+<div class="row g-3" style="
+              box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+              border-radius: 1rem;
+            ">
+<h2>Instructions</h2>
+
+    <div class="mb-3">
+        <label asp-for="PatientName" class="form-label">Patient Name</label>
+       <h4>@Model.PatientName</h4>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Nurse" class="form-label">Nurse Name</label>
+        <h4>@Model.Nurse</h4>
+        
+    </div>
+
+
+
+
+    <div class="instructions">
+        <label asp-for="date" class="form-label">Date</label>
+        <h4>@Model.date</h4>
+    </div>
+    <div>
+        <label asp-for="description" class="form-label">Description</label>
+        <h4>@Model.description</h4>
+    </div>
+    </div>
+
+<div class="w=75 btn-group" role="group">
+    <a asp-controller="Nurse" asp-action="DisplayAll" class="btn btn-primary ax-2">
+        <i class="bi bi-pencil-square"></i>Back
+    </a>
+ </div>
+@* 
+<div class="mb-3">
+    <label asp-for="patientID" class="form-label">Patient Name</label>
+    <h4>@(Model.instructions != null && Model.instructions.Any() ? Model.instructions.First().FirstName : "No patient found")</h4>
+    <input type="hidden" asp-for="patientID" /> <!-- Keep the ID hidden -->
+</div> *@

@@ -1,0 +1,53 @@
+﻿@model KZMS.Adminstrator.Model.BusinessInfo
+
+
+@{
+    Layout = "_AdminDashboard";
+}
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" asp-append-version="true">
+<link href="~/css/forms styling.css" rel="stylesheet" asp-append-version="true" />
+<a href="/Administrator/GetAllBusinessInfo" class="my-2 btn btn-primary">Display Business Info</a>
+
+<form asp-action="UpdateBusinessInfo" method="post">
+
+    <style>
+        .form-control {
+            width: 100%; /* Full width */
+            max-width: 1500px; /* Adjust as needed */
+        }
+    </style>
+
+    <div class="mb-3">
+        <label asp-for="BusinessName" class="form-label">Business Name</label>
+        <input asp-for="BusinessName" type="text" class="form-control">
+
+        <span class="text-danger" asp-validation-for="BusinessName"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="About" class="form-label">About</label>
+        <textarea asp-for="About" class="form-control" rows="3"></textarea>
+
+        <span class="text-danger" asp-validation-for="About"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Service" class="form-label">Services</label>
+        <textarea asp-for="Service" class="form-control" rows="3"></textarea>
+
+        <span class="text-danger" asp-validation-for="Service"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Employees" class="form-label">Employees</label>
+        <input asp-for="Employees" type="text" class="form-control">
+
+        <span class="text-danger" asp-validation-for="Employees"></span>
+    </div>
+
+
+    <div class="mb-3 mt-5">
+        <button type="submit" class="btn btn-primary">Update Business Info</button>
+    </div>
+
+</form>

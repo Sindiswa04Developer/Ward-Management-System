@@ -1,0 +1,110 @@
+﻿@model IEnumerable<KZMS.STOCKMANAGER.Models.ConsumablesViewModel>
+@{
+    Layout = "_StockManagerDashboard";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ward Capacity Overview</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1" asp-append-version="true"></script>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" asp-append-version="true">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2 class="text-center text-black">Consumables Stock Levels Overview</h2>
+      @*   <div class="d-flex justify-content-end">
+            <a class="btn btn-primary mb-3" asp-controller="StockManager" asp-action="RequestOrder">
+                Request Order
+            </a>
+        </div> *@
+
+        <canvas id="consumableschart" width="800" height="350" class="mt-1"></canvas>
+
+    </div>
+
+    <script asp-append-version="true">
+        const labels = @Html.Raw(Json.Serialize(Model.Select(m => m.Type).ToArray()));
+        const percentages = @Html.Raw(Json.Serialize(Model.Select(m => m.Percentage).ToArray()));
+
+
+
+        // Log the data to verify it is being passed correctly
+        console.log(labels);
+        console.log(percentages);
+
+        // Check if data exists
+        if (labels.length === 0 || percentages.length === 0) {
+            console.error("No data available to display the chart.");
+        } else {
+            const capacityData = {
+                labels: labels,
+                datasets: [{
+                    label: 'Consumables Stock Levels',
+                    data: percentages,
+                    backgroundColor: 'blUE', // Change to a contrasting color
+                    borderColor: 'rgba(75, 192, 192, 1)', // Change to a contrasting color
+                    borderWidth: 1
+                }]
+            };
+
+            const config = {
+                type: 'bar',
+                data: capacityData,
+                options: {
+                    responsive: true,
+                    scales: {
+                        x: {
+                            ticks: {
+                                color: 'black', // Change to appropriate color
+                                font: {
+                                    size: 14
+                                }
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'Percentage (%)',
+                                color: 'black', // Change to appropriate color
+                                font: {
+                                    size: 14
+                                }
+                            },
+                            ticks: {
+                                color: 'black', // Change to appropriate color
+                                font: {
+                                    size: 14
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: 'black', // Change to appropriate color
+                                font: {
+                                    size: 14
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+
+            const capacityChart = new Chart(
+                document.getElementById('consumableschart'),
+                config
+            );
+        }
+    </script>
+
+
+
+</body>
+</html>
+

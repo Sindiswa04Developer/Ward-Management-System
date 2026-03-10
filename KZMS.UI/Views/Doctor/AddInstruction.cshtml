@@ -1,0 +1,117 @@
+﻿@model KZMS.Doctor.Model.NurseInstructions
+
+
+@{
+    Layout = "_DoctorLayout";
+}
+
+<div class="AddInstruction">
+    <form id="addInstructionForm" asp-action="AddInstruction" method="post">
+
+        <div class="mb-3">
+            <label asp-for="PatientID" class="form-label" id="PatientID">Patient Name</label>
+            <select asp-for="PatientID" asp-items="@ViewBag.PatientList" class="form-control" id="ModalPatient">
+                <option>Select</option>
+            </select>
+            <span class="text-danger" asp-validation-for="PatientID"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="NurseID" class="form-label" id="NurseID">Nurse</label>
+            <select asp-for="NurseID" asp-items="@ViewBag.NurseList" class="form-control" id="ModalNurse">
+                <option>Select</option>
+            </select>
+            <span class="text-danger" asp-validation-for="NurseID"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Date" class="form-label" id="Date">Date</label>
+            <input asp-for="Date" type="date" class="form-control" id="ModalDate">
+            <span class="text-danger" asp-validation-for="Date"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label" id="Description">Description</label>
+            <textarea class="form-control" id="ModalDescription" asp-for="Description" rows="3"></textarea>
+            <span class="text-danger" asp-validation-for="Description"></span>
+        </div>
+
+        <div class="mb-3">
+            <button type="button" class="btn btn-primary instruction">Send</button>
+        </div>
+
+        <a href="/Doctor/GetInstructions" class="btn btn-primary">Display All</a>
+    </form>
+
+    <!-- Overlay -->
+    <div class="modal-overlay" id="modalOverlay"></div>
+
+</div>
+
+<!-- Modal for Confirmation -->
+<dialog class="modal-addinstruction w-50 h-40 border-0 w3-animate-top border-radius:1rem" style="position:relative;box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;left:6rem">
+    <div class="modal-content p-0">
+        <h3 class="message" style='position:relative;bottom:4rem;left:6rem'>
+            Are you sure you want to send now?<br />
+            <span class="material-symbols-outlined" style='font-size:52px;color:red;position:relative;left:11rem;top:2rem;animation:ease-in-out 2s infinite'>
+                question_mark
+            </span>
+        </h3>
+
+        <div class="row d-flex">
+            <div class="col-6">
+                <button id="confirmSubmit" type="button" class="btn btn-primary w-75" style="position:relative;right:1rem">Submit</button>
+            </div>
+
+            <div class="col-6">
+                <button type="button" class="btn btn-secondary close w-75" style="position:relative;left:2rem">Close</button>
+            </div>
+        </div>
+    </div>
+</dialog>
+
+
+<script>
+
+    const modalInstruction = document.querySelector('.modal-addinstruction');
+    const close = document.querySelector('.close');
+    const sendBtn = document.querySelector('.instruction'); 
+    const confirmSubmitBtn = document.querySelector('#confirmSubmit'); 
+    const form = document.querySelector('#addInstructionForm'); 
+
+    
+    sendBtn.addEventListener('click', (e) => {
+        e.preventDefault();  
+        modalInstruction.showModal();  
+    });
+
+   
+    close.addEventListener('click', () => {
+        modalInstruction.close();
+    });
+
+ 
+    confirmSubmitBtn.addEventListener('click', () => {
+        form.submit();
+        modalInstruction.close();
+    });
+
+  
+    close.addEventListener('click', () => {
+        modalInstruction.classList.add('fadeOut');
+        setTimeout(() => {
+            modalInstruction.close();
+            modalInstruction.classList.remove('fadeOut');
+
+        }, 300); 
+    });
+
+</script>
+
+
+
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<link rel="stylesheet" href="~/js/script.js" asp-append-version="true" />
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="~/js/script.js"></script>

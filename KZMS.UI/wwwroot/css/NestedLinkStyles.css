@@ -1,0 +1,13 @@
+﻿.nested-links {
+    display: none; /* Hidden by default */
+    margin-left: 20px; /* Indent the child links for nesting */
+}
+
+    .nested-links a {
+        display: block; /* Each child anchor on a new line */
+        margin-top: 5px; /* Space between the child links */
+    }
+
+.parent-link.active + .nested-links {
+    display: block; /* Show the nested links when parent is active */
+}

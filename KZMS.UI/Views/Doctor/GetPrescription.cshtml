@@ -1,0 +1,54 @@
+﻿@model KZMS.Doctor.Model.SendPrescription
+
+@{
+    Layout = "_DoctorLayout";
+}
+
+
+<h1>List of Prescriptions Sent</h1>
+
+
+<div class="my-2">
+  @*   <a href="/Doctor/AddPrescription" class="btn btn-info my-2">Add more</a>  *@
+
+     <a asp-action="AddPrescription" class="btn btn-info my-2">Add more</a>
+    <a href="@Url.Action("PrescriptionPDF", "Doctor")" class="btn btn-primary">Download PDF</a>
+
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+              
+                <th>Patient</th>
+                <th>Script Manager</th>
+                <th>Medication</th>
+                <th>Description</th>
+                <th>Doctor</th>
+                <th>Date</th>
+                
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var Prescription in Model.prescriptions)
+            {
+                <tr>
+                    <td style="display:none;">@Prescription.PrescriptionID</td>
+                    <td>@Prescription.PatientName</td>
+                    <td>@Prescription.ScriptManager</td>
+                    <td>@Prescription.MedicationName</td>
+                    <td>@Prescription.Description</td>
+                    <td>@Prescription.Doctor</td>
+                    <td>@Prescription.Date</td>
+                    
+                    <td>
+                        <a asp-action="EditPrescription" asp-route-id=@Prescription.PrescriptionID class="btn btn-info">Edit</a>
+                        <a asp-action="DeletePrescription" asp-route-id=@Prescription.PrescriptionID class="btn btn-danger" onclick="return window.confirm('Are you sure to delete this record?')" class="btn btn-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>
+
+ 

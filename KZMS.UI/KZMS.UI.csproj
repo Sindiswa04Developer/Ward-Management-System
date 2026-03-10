@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net7.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Session" Version="2.2.0" />
+    <PackageReference Include="Rotativa.AspNetCore" Version="1.3.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\KZMS.Adminstrator\KZMS.Adminstrator.csproj" />
+    <ProjectReference Include="..\KZMS.Auth\KZMS.Auth.csproj" />
+    <ProjectReference Include="..\KZMS.DataAccess\KZMS.DataAccess.csproj" />
+    <ProjectReference Include="..\KZMS.Doctor\KZMS.Doctor.csproj" />
+    <ProjectReference Include="..\KZMS.Nurse\KZMS.Nurse.csproj" />
+    <ProjectReference Include="..\KZMS.ScriptManagement\KZMS.SCRIPTMANAGER.csproj" />
+    <ProjectReference Include="..\KZMS.SisterNurse\KZMS.SisterNurse\KZMS.SisterNurse.csproj" />
+    <ProjectReference Include="..\KZMS.STOCKMANAGER\KZMS.STOCKMANAGER.csproj" />
+    <ProjectReference Include="..\KZMS.WardAdmin\KZMS.WardAdmin.csproj" />
+  </ItemGroup>
+
+</Project>

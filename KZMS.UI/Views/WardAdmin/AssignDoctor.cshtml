@@ -1,0 +1,39 @@
+﻿@model KZMS.WardAdmin.Models.Assignment
+@*
+@{
+    ViewData["Title"] = "Add";
+}
+ *@@{
+    Layout = "_WardAdminLayout";
+}
+
+<link rel="stylesheet" href="~/css/Doctor.css" asp-append-version="true" />
+
+
+<form asp-controller="WardAdmin" asp-action="AssignDoctor" method="post">
+
+
+
+    <div class="form-group">
+        <label asp-for="DoctorID" class="control-label"></label>
+        <select asp-for="DoctorID" asp-items="@ViewBag.DoctorList" class="form-select text-black">
+            <option class="text-black">Select Doctor</option>
+
+        </select>
+        <span asp-validation-for="DoctorID" class="text-danger"></span>
+    </div>
+   
+
+
+    @if (TempData["message"] != null)
+    {
+        <div class="mb-3">
+            @TempData["message"]
+        </div>
+    }
+
+    <div class="mb-3">
+        <button type="submit" class="btn btn-primary">Save</button>
+    </div>
+
+</form>

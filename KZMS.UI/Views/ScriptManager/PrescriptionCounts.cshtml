@@ -1,0 +1,126 @@
+﻿@model KZMS.SCRIPTMANAGER.Model.Prescription
+@{
+    Layout = "_ScriptManagerDashboard";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prescription Status Counts</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" asp-append-version="true"></script>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" asp-append-version="true">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" asp-append-version="true"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels" asp-append-version="true"></script> <!-- Data Labels Plugin -->
+    <style>
+        /* Optionally, you can style the canvas with CSS */
+        #myChart {
+            max-width: 800px; /* Adjust the width as needed */
+            max-height: 800px; /* Adjust the height as needed */
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between; /* Space between elements */
+            align-items: center; /* Center vertically */
+            margin-bottom: 20px; /* Space below the header */
+        }
+
+        .canvas-container {
+            display: flex;
+            justify-content: center; /* Center canvas horizontally */
+            align-items: center; /* Center canvas vertically */
+            height: 60vh; /* Adjust the height to center vertically in the viewport */
+        }
+
+        .btn-primary {
+            margin-left: auto; /* Push the button to the right */
+            text-decoration: none; /* Remove underline from anchor */
+        }
+    </style>
+</head>
+<body>
+    <h1 class="text-center text-black">Total Prescription Processed</h1>
+
+    <!-- Anchor Tag Styled as Primary Button under the H1 -->
+    <div class="header-container">
+      
+        <a class="btn btn-primary" asp-controller="ScriptManager" asp-action="GetAllProcessedPrescriptions" >View Prescriptions Info</a>
+    </div>
+
+    <div class="canvas-container">
+        <canvas id="myChart" width="300" height="200"></canvas>
+    </div>
+
+    <script asp-append-version="true">
+        const total = @Model.ApprovedCount + @Model.DeclinedCount;
+
+        const data = {
+            labels: ['Approved', 'Declined'],
+            datasets: [{
+                label: 'Total Prescriptions',
+                data: [@Model.ApprovedCount, @Model.DeclinedCount],
+                backgroundColor: [
+                    'rgba(75, 192, 192, 0.2)', // Light color for Approved
+                    'rgba(255, 99, 132, 0.2)'   // Light color for Declined
+                ],
+                borderColor: [
+                    'rgba(75, 192, 192, 1)', // Dark color for Approved
+                    'rgba(255, 99, 132, 1)'   // Dark color for Declined
+                ],
+                borderWidth: 1
+            }]
+        };
+
+        const config = {
+            type: 'bar',
+            data: data,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false, // Allows custom sizing
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                },
+                plugins: {
+                    legend: {
+                        labels: {
+                            generateLabels: (chart) => {
+                                const labels = Chart.defaults.plugins.legend.labels.generateLabels(chart);
+                                const total = @Model.ApprovedCount + @Model.DeclinedCount;
+
+                                // Update labels to show percentages
+                                labels.forEach(label => {
+                                    const datasetIndex = label.datasetIndex;
+                                    const value = chart.data.datasets[datasetIndex].data[label.index];
+                                    const percentage = total > 0 ? ((value / total) * 100).toFixed(2) + '%' : '0%';
+                                    label.text = `${label.text}: ${percentage}`;
+                                });
+
+                                return labels;
+                            }
+                        }
+                    },
+                    datalabels: {
+                        anchor: 'center',
+                        align: 'center',
+                        formatter: (value, context) => {
+                            return total > 0 ? `${((value / total) * 100).toFixed(2)}%` : '0%';
+                        },
+                        color: 'black', // Color of the labels
+                        font: {
+                            weight: 'bold'
+                        }
+                    }
+                }
+            },
+            plugins: [ChartDataLabels] // Add the Data Labels plugin
+        };
+
+        const myChart = new Chart(
+            document.getElementById('myChart'),
+            config
+        );
+    </script>
+</body>
+</html>

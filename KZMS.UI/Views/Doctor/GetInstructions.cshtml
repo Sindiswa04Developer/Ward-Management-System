@@ -1,0 +1,48 @@
+﻿@model KZMS.Doctor.Model.SendInstructions
+
+@{
+    Layout = "_DoctorLayout";
+}
+
+
+<h1>List of Instructions Sent</h1>
+
+
+<div class="my-2">
+    @*   <a href="/Doctor/AddPrescription" class="btn btn-info my-2">Add more</a>  *@
+
+    <a asp-action="AddInstruction" class="btn btn-info my-2">Add more</a>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Patient</th>
+                <th>Nurse</th>
+                <th>Date</th>
+                <th>Description</th>
+               
+
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var NurseInstructions in Model.instructions)
+            {
+                <tr>
+                    <td style="display:none;">@NurseInstructions.NurseInstructionID</td>
+                    <td>@NurseInstructions.Patient</td>
+                    <td>@NurseInstructions.Nurse</td>
+                    <td>@NurseInstructions.Date</td>
+                    <td>@NurseInstructions.Description</td>
+                    
+
+                    <td>
+                        <a asp-action="EditInstruction" asp-route-id=@NurseInstructions.NurseInstructionID class="btn btn-info">Edit</a>
+                        <a asp-action="DeleteInstruction" asp-route-id=@NurseInstructions.NurseInstructionID class="btn btn-danger" onclick="return window.confirm('Are you sure to delete this record?')" class="btn btn-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>
+

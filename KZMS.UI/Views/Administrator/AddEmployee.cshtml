@@ -1,0 +1,106 @@
+﻿@model KZMS.Adminstrator.Model.Register
+
+@{
+    Layout = "_AdminDashboard";
+}
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" asp-append-version="true">
+<link href="~/css/forms styling.css" rel="stylesheet" />
+<div class="modal-body">
+    <form id="addEmployeeForm" asp-controller="Administrator" asp-action="Add" method="post" enctype="multipart/form-data">
+        <div class="row">
+            <!-- Firstname -->
+            <div class="mb-3 col-sm-6">
+                <label for="firstName" class="form-label">Firstname</label>
+                <input type="text" class="form-control" id="firstName" name="FirstName" required>
+            </div>
+            <!-- Surname -->
+            <div class="mb-3 col-sm-6">
+                <label for="surname" class="form-label">Surname</label>
+                <input type="text" class="form-control" id="surname" name="Surname" required>
+            </div>
+        </div>
+        <div class="mb-3 col-sm-6">
+            <label for="initials" class="form-label">Initials</label>
+            <input type="text" class="form-control" id="initials" name="Initials" required>
+        </div>
+        <div class="row">
+            <!-- Title (ComboBox) -->
+            <div class="mb-3 col-sm-6">
+                <label for="title" class="form-label">Title</label>
+                <select class="form-select" id="title" name="Title" required>
+                    <option value="">Select Title</option>
+                    <option value="Mr.">Mr.</option>
+                    <option value="Mrs.">Mrs.</option>
+                    <option value="Miss">Miss</option>
+                    <option value="Ms.">Ms.</option>
+                    <option value="Dr.">Dr.</option>
+                    <option value="Prof.">Prof.</option>
+                </select>
+            </div>
+            <!-- Gender -->
+            <div class="mb-3 col-sm-6">
+                <label for="gender" class="form-label">Gender</label>
+                <select class="form-select" id="gender" name="Gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Role (ComboBox) -->
+            <div class="mb-3 col-sm-6">
+                <label for="Occupation" class="form-label">Ocupation</label>
+                <select class="form-select" id="Ocupation" name="Ocupation" required>
+                    <option value="">Select Role</option>
+                    <option value="Script Manager">Script Manager</option>
+                    <option value="Doctor">Doctor</option>
+                    <option value="Nurse">Nurse</option>
+                    <option value="Sister Nurse">Nursing Sister</option>
+                    <option value="Stock Manager">Stock Manager</option>
+                    <option value="Ward Administrator">Ward Administrator</option>
+                    <option value="Admin">Admin</option>
+                </select>
+            </div>
+            <!-- Phone -->
+            <div class="mb-3 col-sm-6">
+                <label for="phone" class="form-label">Phone</label>
+                <input type="tel" class="form-control" id="phone" name="Phone" pattern="[0-9]{10}" title="Please enter a 10-digit phone number" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Picture -->
+            <div class="mb-3 col-sm-6">
+                <label for="picture" class="form-label">Picture</label>
+                <input type="file" class="form-control" id="picture" name="Picture">
+            </div>
+            <!-- Email -->
+            <div class="mb-3 col-sm-6">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" name="Email" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Password -->
+            <div class="mb-3 col-sm-6">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" name="Password" required>
+            </div>
+            <!-- Confirm Password -->
+            <div class="mb-3 col-sm-6">
+                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                <input type="password" class="form-control" id="confirmPassword" name="ConfirmPassword" required>
+            </div>
+
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button type="submit" class="btn btn-primary">Save Employee</button>
+        </div>
+    </form>
+
+</div>

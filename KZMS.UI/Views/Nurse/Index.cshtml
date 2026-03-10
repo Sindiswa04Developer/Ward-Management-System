@@ -1,0 +1,242 @@
+﻿@inject KZMS.UI.Services.IUserInfoService UserInfoService
+@model KZMS.Nurse.Models.Dashboard.NurseCalculation
+
+
+@{
+    Layout = "_NurseLayout";
+}
+
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("TotalTreatmentsByDate", "Nurse")",
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: OnSuccessWhere,
+            });
+
+            function OnSuccessWhere(data) {
+                const barChart = document.getElementById("barChart").getContext('2d');
+                var _date = data[0];
+                var _total = data[1];
+
+                var colors = ["yellow", "blue", "red", "pink", "purple"];
+
+                new Chart(barChart, {
+                    type: 'bar',
+                    data: {
+                        labels: _date,
+                        datasets: [{
+                            label: "Total Treatments Recorded",
+                            backgroundColor: colors,
+                            data: _total,
+                            borderWidth: 1,
+                        }]
+                    },
+                    options: {
+                        responsive: true
+                    }
+                });
+            }
+        });
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("TotalVitalsPerNurse", "Nurse")",
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: OnSuccessWhere,
+            });
+
+            function OnSuccessWhere(data) {
+                const pieChart = document.getElementById("pieChart").getContext('2d');
+                var _date = data[0];
+                var _total = data[1];
+
+                var colors = ["pink", "blue", "red", "yellow", "purple"];
+
+                new Chart(pieChart, {
+                    type: 'pie',
+                    data: {
+                        labels: _date,
+                        datasets: [{
+                            label: "Total Vitals Recorded",
+                            backgroundColor: colors,
+                            data: _total,
+                            borderWidth: 1,
+                        }]
+                    },
+                    options: {
+                        responsive: true
+                    }
+                });
+            }
+        });
+    </script>
+
+    @* <script>
+        $(document).ready(function () {
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("TotalPrescriptionPerPatient", "Doctor")",
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: OnSuccessWhere,
+            });
+
+            function OnSuccessWhere(data) {
+                const doughnutChart = document.getElementById("doughnutChart").getContext('2d');
+                var _patientID = data[0];
+                var _total = data[1];
+
+                var colors = ["pink", "blue", "red", "yellow", "purple"];
+
+                new Chart(doughnutChart, {
+                    type: 'doughnut',
+                    data: {
+                        labels: _patientID,
+                        datasets: [{
+                            label: "Total Prescription",
+                            backgroundColor: colors,
+                            data: _total,
+                            borderWidth: 1,
+                        }]
+                    },
+                    options: {
+                        responsive: true
+                    }
+                });
+            }
+            *@
+       
+    
+
+
+}
+
+@* <div class="row">
+    <div class="col-6">
+
+        <div class="w-100 h-100 d-flex flex-column">
+            <h4>Total Prescription By Date</h4>
+            <canvas id="barChart" class="w-75 h-100"></canvas>
+        </div>
+    </div>
+</div>
+
+
+<div class="row">
+    <div class="col-6">
+
+        <div class="w-100 h-100 d-flex flex-column">
+            <h4>Total Prescription Per ScriptManager</h4>
+            <canvas id="pieChart" class="w-75 h-100"></canvas>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-6">
+
+        <div class="w-100 h-100 d-flex flex-column">
+            <h4>Total Prescription Per ScriptManager</h4>
+            <canvas id="doughnutChart" class="w-75 h-100"></canvas>
+        </div>
+    </div>
+</div>
+
+
+<div class="row">
+   <div class="col-6">
+       <img class="w-75 h-100 image-medical" src="~/Images/Medical 2.jpg" style='position:relative; left:47rem; bottom:45rem' />
+   </div>
+</div>
+
+
+ *@
+<div class="row con-1 m-2 d-flex">
+    <div class="col-lg-12 col-xl-6 col-md-12">
+        <div class="con-image h-100" style="position:relative;border-radius:1rem;box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;">
+            <img src="~/images/Medical 2.jpg " alt="" class="image" style="position:relative;border-radius:1rem;width:52rem;height:32rem;right:0.5rem" />
+        </div>
+
+
+    </div>
+
+    <div class="col-md-12 col-xl-6 p-4">
+        <div class="row">
+            <div class="col-md-6 mb-4 stretch-card transparent h-100">
+                @* <div class="card card-tale totalCard" style="background:#e4c1f9"> *@
+                <div class="card card-tale totalCard" style="background:#eeb9a8">
+                    <div class="card-body">
+                        <p class="mb-4 fs-5 fw-bold text-wrap">Total Prescription</p>
+                        <p class="fs-30 fs-2">@Model.TotalInstruction</p>
+
+                        <p class="fs-2"><i class="uil uil-prescription-bottle"></i></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-12 mb-4 stretch-card transparent">
+                <div class="card card-dark-blue totalCard" style="background:#a9def9">
+                    <div class="card-body">
+                        <p class="mb-4 fs-5 fw-bold text-wrap">Total Instructions</p>
+                        <p class="fs-30 fs-2">@Model.TotalInstruction</p>
+                        <p class="fs-2"><i class="uil uil-envelope-edit"></i></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 stretch-card transparent">
+            <div class="card card-light-danger totalCard" style="background:#ffe066">
+                <div class="card-body">
+                    <p class="mb-4 fs-5 fw-bold text-wrap">Patients Treated</p>
+                    <p class="fs-30 fs-2">@Model.TotalPatientsTreated</p>
+                    <p class="fs-2"><i class="uil uil-syringe"></i></p>
+                </div>
+            </div>
+      
+         
+        </div>
+    </div>
+</div>
+
+<div class="row rowChart my-5 h-100 p-3">
+    <div class="col-xl-4 col-lg-12 col-md-12 h-100 p-3">
+        <div>
+
+            <div style="
+              box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+              border-radius: 1rem;
+            ">
+                <div class="pb-2"><h4 class="text-center">Treatments Recorded Trends</h4></div>
+                <canvas id="barChart" class="w-75 h-1000"></canvas>
+                @* <canvas id="prescription-days" width="200" height="200"></canvas> *@
+            </div>
+        </div>
+    </div>
+
+ 
+
+    <div class="col-xl-4 col-lg-12 col-md-12 h-100 p-3">
+
+        <div style="
+            box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+            border-radius: 1rem;
+          "
+             class="p-2">
+            <div class="pb-2"><h4 class="text-center">Instruction Trends</h4></div>
+            @*  <canvas id="prescription-progress" width="200" height="75"></canvas> *@
+            <canvas id="pieChart" class="w-75 h-100" style="position:relative;left:5rem"></canvas>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="~/lib/jquery/dist/jquery.min.js"></script>

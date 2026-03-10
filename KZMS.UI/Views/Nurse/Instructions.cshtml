@@ -1,0 +1,53 @@
+﻿@model KZMS.Nurse.Models.AddInstructions
+
+@{
+    Layout = "_NurseLayout";
+}
+
+
+<form asp-action="Instructions" method="post">
+    <div class="row g-3">
+
+
+        <div class="mb-3">
+            <label asp-for="patientID" class="form-label">Patient Name</label>
+            <select asp-for="patientID" asp-items="@ViewBag.PatientList" class="form-control">
+                <option>Select</option>
+            </select>
+
+            <span class="text-danger" asp-validation-for="patientID"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="nurseID" class="form-label">Nurse Name</label>
+            <select asp-for="nurseID" asp-items="@ViewBag.NurseList" class="form-control">
+                <option>Select</option>
+            </select>
+
+            <span class="text-danger" asp-validation-for="nurseID"></span>
+        </div>
+
+
+
+
+        <div class="instructions">
+            <label asp-for="date" class="form-label">Date</label>
+            <input asp-for="date" type="date" class="form-control">
+
+            <span class="text-danger" asp-validation-for="date"></span>
+        </div>
+        <div>
+            <label asp-for="description" class="form-label">Description</label>
+            <input asp-for="description" type="text" class="form-control">
+
+            <span class="text-danger" asp-validation-for="description"></span>
+        </div>
+
+        <div class="mb-3">
+            <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+        <div>
+        <button asp-controller="Nurse" asp-action="DisplayAll" type="submit" class="btn btn-primary">Display All</button>
+        </div>
+    </div>
+</form>

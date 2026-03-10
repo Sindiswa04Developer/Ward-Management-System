@@ -1,0 +1,43 @@
+﻿/* Global styles */
+/*body {
+    margin: 0;
+    padding: 0;
+    background: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}*/
+
+/* Glass container styling */
+.glass-container {
+    background: rgba(255, 255, 255, 0.1); /* Semi-transparent white background */
+    backdrop-filter: blur(10px); /* Glass effect */
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 800px; /* Adjust width as needed */
+}
+
+/* Flexbox for form rows */
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px; /* Space between fields */
+    margin-bottom: 15px;
+}
+
+.form-group {
+    flex: 1;
+    min-width: 200px; /* Minimum width to avoid too narrow columns */
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.form-control, .form-select {
+    width: 100%;
+}

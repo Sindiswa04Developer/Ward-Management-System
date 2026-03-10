@@ -1,0 +1,63 @@
+﻿@model KZMS.Doctor.Model.SendPrescription
+
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Prescription Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        table, th, td {
+            border: 1px solid black;
+        }
+        th, td {
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <h2>Prescription Report</h2>
+    <table>
+        <thead>
+            <tr>
+                
+                <th>Patient Name</th>
+                <th>Script Manager</th>
+                <th>Medication</th>
+                <th>Description</th>
+                <th>Doctor</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var prescription in Model.prescriptions)
+            {
+                <tr>
+                    <td style="display:none;">@prescription.PrescriptionID</td>
+                    <td>@prescription.PatientName</td>
+                    <td>@prescription.ScriptManager</td>
+                    <td>@prescription.MedicationName</td>
+                    <td>@prescription.Description</td>
+                    <td>@prescription.Doctor</td>
+                    <td>@prescription.Date.ToString("dd/MM/yyyy")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

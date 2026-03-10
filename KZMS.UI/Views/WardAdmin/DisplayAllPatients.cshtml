@@ -1,0 +1,54 @@
+﻿@model IEnumerable<KZMS.WardAdmin.Models.PatientFolder>
+@{
+    ViewData["Title"] = "DisplayAll";
+}
+@{
+    Layout = "_WardAdminLayout";
+}
+
+<h1>Discharge Patient</h1>
+
+
+<div class="my-2">
+    @* <a href="/Person/Add" class="btn btn-info my-2">Add more</a> *@
+
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th></th>
+                <th>FirstName</th>
+                <th>LastName</th>
+                <th>AdmissionTime</th>
+                <th>Medication</th>
+                <th>Allergy</th>
+                <th>Condition</th>
+                <th>Doctor</th>
+                <th>Status</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var person in Model)
+            {
+                <tr>
+                    <td style="display:none">@person.PatientFolderID</td>
+                    <td>@person.PatientName</td>
+                    <td>@person.Surname</td>
+                    <td>@person.AdmissionTime</td>
+                    <td>@person.MedicationName</td>
+                    <td>@person.AllergyName</td>
+                    <td>@person.ConditionName</td>
+                    <td>@person.FirstNane   @person.LastName</td>
+
+                    <td>@person.AdmissionStatus</td>
+                    <td>
+                        <a asp-action="DeletePatientFolder" asp-route-id=@person.PatientFolderID class ="btn btn-danger" onclick="return window.confirm('Are you sure you want to Discharge this Patient?')" class="btn btn-danger">Discharge</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>
+

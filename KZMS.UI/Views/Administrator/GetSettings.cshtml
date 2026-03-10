@@ -1,0 +1,24 @@
+﻿@inject KZMS.UI.Services.IUserInfoService UserInfoService
+@model KZMS.Adminstrator.Model.Settings
+
+
+@{
+    Layout = "_AdminDashboard";
+}
+
+
+   @*  @{
+        
+        string imageBase64 = await UserInfoService.GetLogo();
+        string imageSrc = $"data:image/jpeg;base64,{imageBase64}";
+        
+    } *@
+
+<div>
+    <h2>Business Info</h2>
+</div>
+
+
+ @* <div style="display: flex; align-items: center;">
+        <img class="profile" src="@imageSrc" alt="Alternate Text" style="margin-right: 10px;" />
+</div> *@

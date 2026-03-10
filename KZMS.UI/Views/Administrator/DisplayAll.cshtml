@@ -1,0 +1,63 @@
+﻿@model IEnumerable<KZMS.Adminstrator.Model.User>
+@{
+    Layout = "_AdminDashboard";
+}
+<link href="~/css/alertsstyles.css" rel="stylesheet" asp-append-version="true" />
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" asp-append-version="true">
+<link href="~/css/alertsstyles.css" rel="stylesheet" asp-append-version="true" />
+
+<div class="alert-container" id="alertContainer" style="display: @(TempData["msg"] != null ? "flex" : "none");">
+    @if (TempData["msg"] != null)
+    {
+        var msgType = TempData["msgType"];
+        <div class="alert alert-@msgType" role="alert">
+            @TempData["msg"]
+            <button class="close-btn" onclick="closeAlert();">&times;</button>
+        </div>
+    }
+</div>
+
+<h1 class="text-center text-black">Employees</h1>
+
+<div class="d-flex justify-content-end">
+    <a class="btn btn-primary mb-3" asp-controller="Administrator" asp-action="Add">
+        <i class="bi bi-plus"></i> Add New Employee
+    </a>
+</div>
+
+<table class="table-dark text-white">
+    <thead>
+        <tr>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Initials</th>
+            <th>Title</th>
+            <th>Gender</th>
+            <th>Occupation</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var User in Model)
+        {
+            <tr class="table-dark text-black">
+                <td>@User.FirstName</td>
+                <td>@User.LastName</td>
+                <td>@User.Initials</td>
+                <td>@User.Title</td>
+                <td>@User.Gender</td>
+                <td>@User.Occupation</td>
+                <td>@User.Phone</td>
+                <td>@User.Email</td>
+                <td>
+                    <a asp-action="EditUser" asp-route-id="@User.UserID" class="btn btn-success">Edit</a>
+                    <a href="/Administrator/Delete?id=@User.UserID" class="btn btn-danger" onclick="confirmDelete(@User.UserID)">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<script src="~/js/alertsfunction.js" asp-append-version="true"></script>
+

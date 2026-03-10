@@ -1,0 +1,88 @@
+﻿@model KZMS.Adminstrator.Model.Medication
+
+
+@{
+    Layout = "_AdminDashboard";
+}
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" asp-append-version="true">
+<link href="~/css/forms styling.css" rel="stylesheet" asp-append-version="true" />
+<a href="/Administrator/GetAllMedication" class="my-2 btn btn-primary">Display Medication</a>
+
+
+
+<div class="AddMedication">
+
+    <form asp-action="AddMedication" method="post">
+
+        <div class="mb-3">
+            <label asp-for="MedicationName" class="form-label">Medication Name</label>
+            <input asp-for="MedicationName" type="text" class="form-control">
+
+            <span class="text-danger" asp-validation-for="MedicationName"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="DrugCode" class="form-label">Drug Code</label>
+            <select asp-for="DrugCode" type="text" class="form-control">
+                <option value="">-- Select Drug Code --</option>
+                <option value="S0">S0</option>
+                <option value="S1">S1</option>
+                <option value="S2">S2</option>
+                <option value="S3">S3</option>
+                <option value="S4">S4</option>
+                <option value="S5">S5</option>
+                <option value="S6">S6</option>
+                <option value="S7">S7</option>
+                <option value="S8">S8</option>
+            </select>
+
+            <span class="text-danger" asp-validation-for="DrugCode"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Type" class="form-label">Medication Type</label>
+            <select asp-for="Type" class="form-control">
+                <option value="">-- Select Medication Type --</option>
+                <option value="Analgesic">Analgesic (Pains)</option>
+                <option value="Antibiotic">Antibiotic</option>
+                <option value="Antiviral">Antiviral</option>
+                <option value="Antihistamine">Antihistamine</option>
+                <option value="Antidepressant">Antidepressant</option>
+                <option value="Antipsychotic">Antipsychotic</option>
+                <option value="Antihypertensive">Antihypertensive</option>
+                <option value="Diuretic">Diuretic</option>
+                <option value="Anticoagulant">Anticoagulant</option>
+                <option value="Anticonvulsant">Anticonvulsant</option>
+                <option value="Corticosteroid">Corticosteroid</option>
+                <option value="Hormonal">Hormonal</option>
+                <option value="Vaccine">Vaccine</option>
+                <option value="Topical">Topical</option>
+                <option value="Chemotherapy">Chemotherapy</option>
+                <option value="Respiratory">Respiratory</option>
+                <option value="Gastrointestinal">Gastrointestinal</option>
+                <option value="Immunosuppressant">Immunosuppressant</option>
+            </select>
+            <span class="text-danger" asp-validation-for="Type"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">Description</label>
+            <textarea asp-for="Description" type="text" class="form-control">
+            </textarea>
+
+            <span class="text-danger" asp-validation-for="Description"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="StockReceived" class="form-label">Stock Received</label>
+            <input asp-for="StockReceived" type="text" class="form-control">
+
+            <span class="text-danger" asp-validation-for="StockReceived"></span>
+        </div>
+
+        
+        <div class="mb-3">
+            <button type="submit" class="btn btn-primary">Add Medication</button>
+        </div>
+
+    </form>
+</div>

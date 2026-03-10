@@ -1,0 +1,57 @@
+﻿@{
+    ViewBag.Title = "Contact Us";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>@ViewBag.Title</title>
+	<link href="~/css/contactus.css" rel="stylesheet" asp-append-version="true" />
+</head>
+<body>
+    
+
+    <div class="contact-cards">
+        <!-- Card 1: Facebook -->
+        <div class="contact-card">
+            <a href="https://facebook.com/yourpage" target="_blank">
+				<img src="~/contactus/facebook.png" /> 
+                <p>Facebook</p>
+            </a>
+        </div>
+
+        <!-- Card 2: Instagram -->
+        <div class="contact-card">
+            <a href="https://instagram.com/yourprofile" target="_blank">
+				<img src="~/contactus/instagram.png" />  
+                <p>Instagram</p>
+            </a>
+        </div>
+
+        <!-- Card 3: Twitter -->
+        <div class="contact-card">
+            <a href="https://twitter.com/yourhandle" target="_blank">
+				<img src="~/contactus/twitter.png" /> 
+                <p>Twitter</p>
+            </a>
+        </div>
+
+        <!-- Card 4: Call -->
+        <div class="contact-card">
+            <a href="tel:+1234567890">
+				<img src="~/contactus/telephone-handle-silhouette.png" />   
+                <p>Call Us</p>
+            </a>
+        </div>
+
+        <!-- Card 5: Address -->
+        <div class="contact-card">
+            <a href="https://maps.google.com/?q=123+Your+Street,+Your+City,+Your+Country" target="_blank">
+				<img src="~/contactus/location.png" />  
+                <p>Visit Us</p>
+            </a>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,65 @@
+﻿@model KZMS.Adminstrator.Model.MedicalConditions
+
+@{
+    Layout = "_AdminDashboard";
+}
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" asp-append-version="true">
+<link href="~/css/forms styling.css" rel="stylesheet" asp-append-version="true" />
+<a href="/Administrator/GetAllMedicalConditions" class="my-2 btn btn-primary">Display Medical Conditions</a>
+
+
+
+<div class="AddAllergy">
+
+    <form asp-action="AddMedicalCondition" method="post">
+
+        <div class="mb-3">
+            <label asp-for="ConditionName" class="form-label">Medical Condition</label>
+            <input asp-for="ConditionName" type="text" class="form-control">
+
+            <span class="text-danger" asp-validation-for="ConditionName"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Type" class="form-label">Type</label>
+            <select asp-for="Type" type="text" class="form-control">
+                <option value="">-- Select Condition Type --</option>
+                <option value="Respiratory">Respiratory</option>
+                <option value="Gastrointestinal">Gastrointestinal</option>
+                <option value="Dermatological">Dermatological</option>
+                <option value="Cardiovascular">Cardiovascular</option>
+                <option value="Neurological">Neurological</option>
+                <option value="Endocrine">Endocrine</option>
+                <option value="Musculoskeletal">Musculoskeletal</option>
+                <option value="Infectious">Infectious</option>
+                <option value="Autoimmune">Autoimmune</option>
+                <option value="Genetic">Genetic</option>
+            </select>
+            <span class="text-danger" asp-validation-for="Type"></span>
+        </div>
+
+
+        <div class="mb-3">
+            <label asp-for="Symptoms" class="form-label">Symptoms</label>
+            <textarea asp-for="Symptoms" type="text" class="form-control">
+            </textarea>
+
+            <span class="text-danger" asp-validation-for="Symptoms"></span>
+        </div>
+
+
+        <div class="mb-3">
+            <label asp-for="Treatment" class="form-label">Treatment</label>
+            <textarea asp-for="Treatment" type="text" class="form-control">
+            </textarea>
+
+            <span class="text-danger" asp-validation-for="Treatment"></span>
+        </div>
+
+        <div class="mb-3">
+            <button type="submit" class="btn btn-primary">Add Medical Condition</button>
+        </div>
+
+    </form>
+</div>
+

@@ -1,0 +1,46 @@
+﻿@model IEnumerable<KZMS.SCRIPTMANAGER.Model.Prescription>
+@{
+    Layout = "_ScriptManagerDashboard";
+}
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" asp-append-version="true">
+<link href="~/css/alertsstyles.css" rel="stylesheet" asp-append-version="true" />
+<h1 class="text-center text-black" >Prescriptions to be Processed</h1>
+<div class="alert-container" id="alertContainer" style="display: @(TempData["msg"] != null ? "flex" : "none");">
+    @if (TempData["msg"] != null)
+    {
+        var msgType = TempData["msgType"];
+        <div class="alert alert-@msgType" role="alert">
+            @TempData["msg"]
+            <button class="close-btn" onclick="closeAlert();">&times;</button>
+        </div>
+    }
+</div>
+
+<table class="table-dark text-white mt-5">
+    <thead>
+        <tr>
+            <th>Patient Name</th>
+            <th>Medication</th>
+            <th>Description</th>
+            <th>Doctor</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var Prescription in Model)
+        {
+            <tr class="table-dark text-dark">
+                <td>@Prescription.PatientName</td>
+                <td>@Prescription.Medication</td>
+                <td>@Prescription.Description</td>
+                <td>@Prescription.Doctor</td>
+                <td>
+                    <a asp-controller="ScriptManager" asp-action="ApprovePrescription" asp-route-id="@Prescription.PrescriptionID" class="btn btn-success">Approve</a>
+                    <a asp-controller="ScriptManager" asp-action="DeclinePrescription" asp-route-id="@Prescription.PrescriptionID" class="btn btn-danger">Decline</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<script src="~/js/alertsfunction.js" asp-append-version="true"></script>

@@ -1,0 +1,61 @@
+﻿@model KZMS.Adminstrator.Model.Consumables
+
+@{
+    Layout = "_AdminDashboard";
+}
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" asp-append-version="true">
+<link href="~/css/forms styling.css" rel="stylesheet" asp-append-version="true" />
+
+<a href="/Administrator/GetAllConsumables" class="my-2 btn btn-primary">Display Consumables</a>
+
+<link href="~/css/forms styling.css" rel="stylesheet" asp-append-version="true" />
+
+<div class="AddConsumables">
+
+    <form asp-action="AddConsumables" method="post">
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">Name</label>
+            <input asp-for="Name" type="text" class="form-control">
+
+            <span class="text-danger" asp-validation-for="Name"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Type" class="form-label">Type</label>
+            <select asp-for="Type" class="form-control form-select">
+                <option value="">-Select Consumable Type-</option>
+                <option value="Personal Protective Equipment">Personal Protective Equipment</option>
+                <option value="Syringes & Needles">Syringes & Needles</option>
+                <option value="IV Supplies">IV Supplies</option>
+                <option value="Dressing/Wound Care">Dressing/Wound Care</option>
+                <option value="Diagnostic Supplies">Diagnostic Supplies</option>
+                <option value="Lab Supplies">Lab Supplies</option>
+
+            </select>
+            <span class="text-danger" asp-validation-for="Type"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">Description</label>
+            <textarea asp-for="Description" type="text" class="form-control">
+            </textarea>
+            <span class="text-danger" asp-validation-for="Name"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="StockReceived" class="form-label">Stock Received</label>
+            <input asp-for="StockReceived" type="text" class="form-control">
+
+            <span class="text-danger" asp-validation-for="StockReceived"></span>
+        </div>
+
+
+        
+        
+
+        <div class="mb-3">
+            <button type="submit" class="btn btn-primary">Add Consumable</button>
+        </div>
+
+    </form>
+</div>

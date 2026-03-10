@@ -1,0 +1,52 @@
+﻿@model IEnumerable<KZMS.WardAdmin.Models.PatientFolder>
+
+@{
+    Layout = "_DoctorLayout";
+}
+
+
+<h1>Patient Files</h1>
+
+
+
+<div class="my-2">
+   
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th></th>
+                <th>FirstName</th>
+                <th>LastName</th>
+                <th>AdmissionTime</th>
+                <th>Medication</th>
+                <th>Allergy</th>
+                <th>Condition</th>
+                <th>Doctor</th>
+                <th></th>
+                <th>Status</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var person in Model)
+            {
+                <tr>
+                    <td>@person.PatientFolderID</td>
+                    <td>@person.PatientName</td>
+                    <td>@person.Surname</td>
+                    <td>@person.AdmissionTime</td>
+                    <td>@person.MedicationName</td>
+                    <td>@person.AllergyName</td>
+                    <td>@person.ConditionName</td>
+                    <td>@person.FirstNane</td>
+                    <td>@person.LastName</td>
+                    <td>@person.AdmissionStatus</td>
+                   
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>
+

@@ -1,0 +1,84 @@
+﻿@{
+    Layout = "_AdminDashboard";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Allergy Chart</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" asp-append-version="true"></script>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" asp-append-version="true">
+    <style>
+
+        #chartContainer {
+            display: flex; /* Use flexbox to center the canvas */
+            justify-content: center; /* Center horizontally */
+            align-items: center; /* Center vertically */
+            height: auto; /* Full height of the viewport */
+            max-width: 600px; /* Maximum width for the chart */
+            margin: auto; /* Center the container itself */
+        }
+
+        canvas {
+            width: 100% !important; /* Ensure canvas takes full width */
+            height: auto !important; /* Allow height to adjust automatically */
+        }
+    </style>
+</head>
+<body>
+    <h1 class="text-black text-center">Common Allergies By Type</h1>
+    <div class="d-flex justify-content-end">
+        <a class="btn btn-primary mb-3" asp-controller="Administrator" asp-action="GetAllAllergies">
+            Allergies Management
+        </a>
+    </div>
+    <div id="chartContainer">
+        <canvas id="allergyChart" class="mt-6" ></canvas>
+    </div>
+
+    <script asp-append-version="true">
+        const data = {
+            labels: @Html.Raw(Json.Serialize(ViewBag.Labels)),
+            datasets: [{
+                label: 'Allergy Counts',
+                data: @Html.Raw(Json.Serialize(ViewBag.Counts)),
+                backgroundColor: [
+                    'rgba(255, 99, 132, 0.2)',
+                    'rgba(54, 162, 235, 0.2)',
+                    // Add more colors as needed
+                ],
+                borderColor: [
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    // Add more colors as needed
+                ],
+                borderWidth: 1
+            }]
+        };
+
+        const config = {
+            type: 'pie',
+            data: data,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false, // Allow flexible height
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    title: {
+                        display: true,
+                        text: 'Common Allergies by Type'
+                    }
+                }
+            }
+        };
+
+        const allergyChart = new Chart(
+            document.getElementById('allergyChart'),
+            config
+        );
+    </script>
+</body>
+</html>

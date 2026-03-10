@@ -1,0 +1,55 @@
+﻿@model IEnumerable<KZMS.Adminstrator.Model.Wards>
+
+@{
+    Layout = "_AdminDashboard";
+}
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" asp-append-version="true">
+<link href="~/css/alertsstyles.css" rel="stylesheet" asp-append-version="true" />
+<div class="alert-container" id="alertContainer" style="display: @(TempData["msg"] != null ? "flex" : "none");">
+    @if (TempData["msg"] != null)
+    {
+        var msgType = TempData["msgType"];
+        <div class="alert alert-@msgType" role="alert">
+            @TempData["msg"]
+            <button class="close-btn" onclick="closeAlert();">&times;</button>
+        </div>
+    }
+</div>
+
+<h1 class="text-center text-black">Wards</h1>
+
+<div class="d-flex justify-content-end">
+    <a class="btn btn-primary mb-3" asp-controller="Administrator" asp-action="AddWard">
+        <i class="bi bi-plus"></i> Add Wards
+    </a>
+</div>
+
+<table class="table-dark text-white">
+    <thead>
+        <tr>
+            <th>Ward Name</th>
+            <th>Ward Type</th>
+            <th>Current Capacity</th>
+            <th>Maximum Capacity</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var wards in Model)
+        {
+            <tr class="table-dark text-black">
+                <td>@wards.WardName</td>
+                <td>@wards.WardType</td>
+                <td>@wards.CurrentCapacity</td>
+                <td>@wards.MaximumCapacity</td>
+
+                <td>
+                    <a href="/Administrator/EditWard?id=@wards.WardID" class="btn btn-success">Edit</a>
+                    @* <a href="/Administrator/Delete?id=@User.UserID" class="btn btn-danger" onclick="return window.confirm('Are you sure to delete this record?')">Delete</a> *@
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<script src="~/js/alertsfunction.js" asp-append-version="true"></script>
+

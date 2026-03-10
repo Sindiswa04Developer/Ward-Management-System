@@ -1,0 +1,10 @@
+﻿.form-label {
+    color: black; /* Set label text color to black */
+    text-align: left; /* Align text to the left */
+    display: block; /* Ensure the label takes full width */
+    font-size: 1.2rem; /* Adjust font size as needed */
+}
+.form-control {
+    width: 100%; /* Full width */
+    max-width: 1500px; /* Adjust as needed */
+}

@@ -1,0 +1,53 @@
+﻿@model KZMS.Doctor.Model.SendInstructions
+
+
+@{
+    Layout = "_DoctorLayout";
+}
+
+
+
+<div class="EditInstruction">
+    <form asp-action="EditInstruction" method="post">
+
+        <input asp-for="NurseInstructions.NurseInstructionID" type="hidden" class="form-control" />
+
+        <div class="mb-3">
+
+            <label asp-for="NurseInstructions.PatientID" class="form-label" id="PatientID">Patient Name</label>
+            <select asp-for="NurseInstructions.PatientID" asp-items="@ViewBag.PatientList" class="form-control" id="ModalPatient">
+                <option>Select</option>
+            </select>
+            <span class="text-danger" asp-validation-for="NurseInstructions.PatientID"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="NurseInstructions.NurseID" class="form-label" id="NurseID">Nurse</label>
+            <select asp-for="NurseInstructions.NurseID" asp-items="@ViewBag.NurseList" class="form-control" id="ModalNurse">
+                <option>Select</option>
+            </select>
+            <span class="text-danger" asp-validation-for="NurseInstructions.NurseID"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="NurseInstructions.Date" class="form-label" id="Date">Date</label>
+            <input asp-for="NurseInstructions.Date" type="date" class="form-control" id="ModalDate">
+            <span class="text-danger" asp-validation-for="NurseInstructions.Date"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="NurseInstructions.Description" class="form-label" id="Description">Description</label>
+            <textarea class="form-control" id="ModalDescription" asp-for="NurseInstructions.Description" rows="3"></textarea>
+            <span class="text-danger" asp-validation-for="NurseInstructions.Description"></span>
+        </div>
+
+
+        <div class="mb-3">
+            <button type="submit" class="btn btn-primary">Send</button>
+        </div>
+
+
+
+        <a href="/Doctor/GetInstructions" class="btn btn-primary">Display All</a>
+    </form>
+</div>
